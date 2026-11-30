@@ -209,6 +209,16 @@
     });
   }
 
+  // Home hero background video: plays only when motion is welcome and data saving is off.
+  document.querySelectorAll('[data-hero-video]').forEach(function (video) {
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var save = navigator.connection && navigator.connection.saveData;
+    if (calm || save || !video.offsetWidth) return;   // hidden on phones: nothing downloads
+    video.preload = 'auto';
+    var play = video.play();
+    if (play && play.catch) play.catch(function () { /* autoplay blocked: the poster stays */ });
+  });
+
   // Home hero: search results simulator. A tab picks the search type; its query
   // types into the bar and only the result blocks for that type are shown.
   document.querySelectorAll('[data-serp]').forEach(function (serp) {

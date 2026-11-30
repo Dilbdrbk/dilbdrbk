@@ -2197,3 +2197,42 @@ html.js .nojs-only { display: none; }
 .video-transcript summary { color: var(--ink); font-size: 0.8125rem; font-weight: 600; cursor: pointer; }
 .video-transcript p { margin: 8px 0 0; color: var(--ink-2); font-size: 0.8125rem; line-height: 1.55; }
 @media (max-width: 480px) { .video-card { flex-basis: 82%; } }
+
+/* ------------------------------------------------------------ home hero: centered copy over a looping background video of one
+   semantic SEO project, from the technical foundation (left) to rankings, AI citations and leads (right)
+   The video starts from site.js only when motion is allowed and data saving is off; otherwise the poster shows. */
+.hero-video { isolation: isolate; }
+.hero-video::before { content: none; }
+.hero-bg { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: contain; object-position: center; pointer-events: none; }
+/* The video is drawn on the page background color, so contain leaves no visible edge above or below it. */
+.hero-video::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 62% 58% at 50% 44%, rgba(38, 38, 38, 0.72), rgba(38, 38, 38, 0.38) 72%, rgba(38, 38, 38, 0.15)),
+    linear-gradient(to bottom, rgba(38, 38, 38, 0.2), rgba(38, 38, 38, 0) 30%, rgba(38, 38, 38, 0.85));
+}
+.hero-video > .body { z-index: 1; }
+.hero-video .hero-copy { display: flex; flex-direction: column; align-items: center; max-width: 1040px; margin-inline: auto; text-align: center; }
+.hero-video .status-pill { align-self: center; }
+.hero-video .hero-title { max-width: 18ch; margin-inline: auto; }
+.hero-video .lede { max-width: 64ch; margin-inline: auto; }
+.hero-video .actions { justify-content: center; margin-bottom: 0; }
+.hero-video .hero-backed { justify-content: center; }
+.hero-video .hero-bar { margin-top: clamp(28px, 3.5vw, 44px); }
+
+/* The facts that used to sit in the hero, under the "At a glance" numbers. */
+.stat-facts { justify-content: center; gap: 14px 48px; margin: 0; padding: 18px var(--gutter) 20px; border-top: 0; border-bottom: 1px solid var(--line); text-align: center; }
+
+/* "What does semantic SEO work include?": the four cards beside the results mockup. */
+.what-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr); gap: clamp(24px, 3vw, 44px); align-items: center; }
+.what-grid .serp { width: 100%; }
+@media (max-width: 1100px) { .what-grid { grid-template-columns: minmax(0, 1fr); } .what-grid .serp { max-width: 470px; } }
+.hero-video .hero-badges { flex-direction: column; gap: 12px; }
+/* Below 1100px the two panels would sit behind the headline, so phones and tablets keep the plain background
+   (site.js then skips the download). */
+@media (max-width: 1099px) { .hero-bg { display: none; } }
+.hero-video .hero-tagline { max-width: 46ch; margin-inline: auto; text-wrap: balance; }
