@@ -1973,10 +1973,6 @@ ol.policy-list { list-style: decimal; }
 /* Home hero: tagline, 'Backed by' pills, profile badges and a quick-jump bar. */
 .hero-tagline { margin-top: 18px; color: var(--accent); font-size: clamp(1.05rem, 0.9rem + 0.5vw, 1.3rem); font-style: italic; font-weight: 600; }
 .hero-label { color: var(--accent); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-.hero-backed { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 24px; }
-.hero-pills { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
-.hero-pills li { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--ink-2); font-size: 0.8125rem; font-weight: 600; }
-.hero-pills li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 .hero-bar { position: relative; display: grid; justify-items: center; gap: 18px; margin-top: clamp(30px, 4vw, 52px); }
 .hero-badges { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 22px; }
 .hero-badges .hero-label { color: var(--muted); }
@@ -2221,7 +2217,6 @@ html.js .nojs-only { display: none; }
 .hero-video .hero-title { max-width: 18ch; margin-inline: auto; }
 .hero-video .lede { max-width: 64ch; margin-inline: auto; }
 .hero-video .actions { justify-content: center; margin-bottom: 0; }
-.hero-video .hero-backed { justify-content: center; }
 .hero-video .hero-bar { margin-top: clamp(28px, 3.5vw, 44px); }
 
 /* The facts that used to sit in the hero, under the "At a glance" numbers. */
@@ -2236,10 +2231,3 @@ html.js .nojs-only { display: none; }
    (site.js then skips the download). */
 @media (max-width: 1099px) { .hero-bg { display: none; } }
 .hero-video .hero-tagline { max-width: 46ch; margin-inline: auto; text-wrap: balance; }
-/* Hero chips with a one-line proof each: two per row on wide screens, one per row on phones. */
-.hero-video .hero-backed { flex-direction: column; gap: 12px; }
-.hero-proof { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); justify-content: center; gap: 8px 10px; }
-.hero-proof li { align-items: baseline; padding: 8px 14px; font-weight: 500; text-align: left; }
-.hero-proof li::before { flex: 0 0 auto; transform: translateY(-1px); }
-.hero-proof strong { color: var(--ink); font-weight: 700; white-space: nowrap; }
-@media (max-width: 700px) { .hero-proof { grid-template-columns: minmax(0, 1fr); } }
