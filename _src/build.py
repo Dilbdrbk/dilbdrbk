@@ -109,7 +109,7 @@ PAGES = [
     dict(path="/tools/", body="tools.html", crumb="Tools", updated="2026-11-03", kind="page",
          title="Free SEO Tools | Dil Bahadur B.K.",
          description="Free SEO tools run in your browser with no sign-up and no data sent, starting with a SERP snippet preview that checks titles and meta descriptions."),
-    dict(path="/tools/serp-snippet-preview/", body="serp-snippet-preview.html", crumb="SERP Snippet Preview", updated="2026-11-03", kind="page",
+    dict(path="/tools/serp-snippet-preview/", body="serp-snippet-preview.html", crumb="SERP Snippet Preview", updated="2026-11-03", kind="page", trail=[("Tools", "/tools/")],
          title="Free SERP Snippet Preview Tool | Dil Bahadur B.K.",
          description="The SERP snippet preview tool shows your title and meta description as Google displays them on desktop and mobile, with pixel meters and cut-off marks."),
     dict(path="/checklists/", body="checklists.html", crumb="Checklists", updated="2026-11-01", kind="page",
@@ -209,6 +209,20 @@ def person_node() -> dict:
 def person_ref() -> dict:
     """Short Person for author, publisher and founder fields; the @id ties it to the full Person block."""
     return {"@type": "Person", "@id": PERSON_ID, "name": SITE["name"], "url": BASE + "/"}
+
+
+def website_node() -> dict:
+    """Home page WebSite: the site name Google shows in results, published by the Person."""
+    return {
+        "@type": "WebSite",
+        "@id": BASE + "/#website",
+        "name": SITE["name"],
+        "alternateName": ["Dil Bahadur BK", "dbk"],
+        "url": BASE + "/",
+        "inLanguage": "en",
+        "about": {"@id": PERSON_ID},
+        "publisher": person_ref(),
+    }
 
 
 def breadcrumb_node(page: dict, trail: list[tuple[str, str]]) -> dict:
@@ -1188,9 +1202,12 @@ def build() -> None:
     for page in PAGES:
         body = fill((SRC / "pages" / page["body"]).read_text(encoding="utf-8"), tokens)
         noindex = page["kind"] == "blog" and not posts
-        graph = None
-        if page.get("trail"):
-            graph = [breadcrumb_node(page, page["trail"] + [(page["crumb"], page["path"])])]
+        # Home carries the WebSite node (Google reads the site name from it); every other page carries
+        # a breadcrumb, which Google only accepts with at least two items (Home plus the page).
+        if page["path"] == "/":
+            graph = [website_node()]
+        else:
+            graph = [breadcrumb_node(page, page.get("trail", []) + [(page["crumb"], page["path"])])]
         if page.get("videos"):
             graph = (graph or []) + video_nodes(page)
         current = page["trail"][0][1] if page.get("trail") else page["path"]
