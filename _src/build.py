@@ -40,6 +40,7 @@ RESUME_PDF = "/assets/dil-bahadur-bk-resume.pdf"  # made by _src/make_resume_pdf
 BASE = SITE["url"].rstrip("/")
 PERSON_ID = f"{BASE}/#person"
 PORTRAIT = "/assets/img/dil-bahadur-bk.jpg"
+HERO_PORTRAIT = "/assets/img/dil-bahadur-bk-portrait.webp"
 OG_IMAGE = "/assets/img/og-dil-bahadur-bk.jpg"
 KEYWORDS = "Dil Bahadur B.K., Semantic SEO Specialist, SEO Specialist, Semantic SEO, Entity SEO, Topical Authority, Technical SEO, Local SEO, Nepal"
 
@@ -76,9 +77,9 @@ CHAT_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><pat
 LAYOUT_UPDATED = "2026-11-23"
 
 PAGES = [
-    dict(path="/", body="home.html", crumb="Home", updated="2026-12-02", kind="home",
+    dict(path="/", body="home.html", crumb="Home", updated="2026-12-03", kind="home",
          title="Semantic SEO Specialist in Nepal | Dil Bahadur B.K.",
-         description="Dil Bahadur B.K., a semantic SEO specialist in Nepal, drives organic traffic and leads with topical authority and entity-based, technical and local SEO."),
+         description="Dil Bahadur B.K., a semantic SEO specialist in Nepal, earns Google rankings, AI Overview mentions and LLM citations through entity maps and technical SEO."),
     dict(path="/about/", body="about.html", crumb="About", updated="2026-11-26", kind="profile",
          title="About Dil Bahadur B.K. | From Link Building to Semantic SEO",
          description="Dil Bahadur B.K. started in link building in December 2023 and moved into entity-based SEO, topical authority and AI search. Read the full story."),
@@ -178,8 +179,8 @@ def person_node() -> dict:
         "@type": "Person",
         "@id": PERSON_ID,
         "name": SITE["name"],
-        # Name spellings first, then role titles that the site's own content backs.
-        "alternateName": SITE["alternateNames"] + SITE["alternateTitles"],
+        # Name spellings only; role titles live in jobTitle and knowsAbout.
+        "alternateName": SITE["alternateNames"],
         "givenName": SITE["givenName"],
         "familyName": SITE["familyName"],
         "jobTitle": SITE["jobTitle"],
@@ -229,6 +230,22 @@ def website_node() -> dict:
         "inLanguage": "en",
         "about": {"@id": PERSON_ID},
         "publisher": person_ref(),
+    }
+
+
+def webpage_node(page: dict) -> dict:
+    """Home WebPage: ties the page to the WebSite and the Person and names the hero portrait as its main image."""
+    return {
+        "@type": "WebPage",
+        "@id": BASE + "/#webpage",
+        "url": BASE + "/",
+        "name": page["title"],
+        "description": page["description"],
+        "inLanguage": "en",
+        "isPartOf": {"@id": BASE + "/#website"},
+        "about": {"@id": PERSON_ID},
+        "primaryImageOfPage": {"@type": "ImageObject", "url": absolute(HERO_PORTRAIT), "width": 800, "height": 800},
+        "dateModified": page["updated"],
     }
 
 
@@ -1216,7 +1233,7 @@ def build() -> None:
         # Home carries the WebSite node (Google reads the site name from it); every other page carries
         # a breadcrumb, which Google only accepts with at least two items (Home plus the page).
         if page["path"] == "/":
-            graph = [website_node()]
+            graph = [website_node(), webpage_node(page)]
         else:
             graph = [breadcrumb_node(page, page.get("trail", []) + [(page["crumb"], page["path"])])]
         if page.get("videos"):
