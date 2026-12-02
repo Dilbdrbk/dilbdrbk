@@ -2231,3 +2231,19 @@ html.js .nojs-only { display: none; }
    (site.js then skips the download). */
 @media (max-width: 1099px) { .hero-bg { display: none; } }
 .hero-video .hero-tagline { max-width: 46ch; margin-inline: auto; text-wrap: balance; }
+
+/* Hero: copy left, profile card right */
+.hero-split-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(28px, 4vw, 72px); align-items: center; }
+.hero-split .hero-copy { align-items: flex-start; text-align: left; margin-inline: 0; max-width: none; }
+.hero-split .status-pill { align-self: flex-start; }
+.hero-split .hero-title, .hero-split .hero-tagline, .hero-split .lede { margin-inline: 0; }
+.hero-split .actions { justify-content: flex-start; }
+.hero-card { display: grid; gap: 4px; padding: 16px; border: 1px solid var(--line-strong); border-radius: 26px; background: #2e2e2e; }
+.hero-card-photo { width: 100%; height: auto; aspect-ratio: 1; margin-bottom: 12px; border-radius: 18px; }
+.hero-card-name { color: var(--ink); font-size: 1.2rem; font-weight: 800; }
+.hero-card-role { color: var(--muted); font-size: .9rem; }
+.hero-card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 8px; list-style: none; }
+.hero-card-tags li { padding: 5px 11px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--ink-2, var(--ink)); font-size: .78rem; }
+.hero-card-link { justify-self: start; color: var(--accent); font-weight: 700; }
+.hero-card-link::after { content: " \2192"; }
+@media (max-width: 1023px) { .hero-split-grid { grid-template-columns: minmax(0, 1fr); } .hero-card { max-width: 440px; width: 100%; justify-self: center; } }
