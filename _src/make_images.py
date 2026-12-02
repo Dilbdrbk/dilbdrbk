@@ -518,6 +518,32 @@ def serp_card(im, box, query, rows):
         y += step
 
 
+def clicks_card(im, box, values, marks):
+    """Monthly clicks per day as bars. Months in `marks` (core update rollouts) are lime; no site is named."""
+    x0, y0, x1, y1 = box
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([px(x0), px(y0), px(x1), px(y1)], radius=px(18), fill=RAISE, outline=LINE_STRONG, width=R)
+    tracked(d, (px(x0 + 26), px(y0 + 32)), "CLICKS PER DAY, BY MONTH", bahn(13, "SemiBold"), MUTED, px(2.2))
+    gx0, gx1, gy0, gy1 = x0 + 26, x1 - 26, y0 + 90, y1 - 70
+    for k in range(3):
+        y = gy0 + k * (gy1 - gy0) / 2
+        d.line([(px(gx0), px(y)), (px(gx1), px(y))], fill=LINE, width=R)
+    step = (gx1 - gx0) / len(values)
+    top = max(values)
+    for k, v in enumerate(values):
+        bx = gx0 + k * step + step * 0.18
+        by = gy1 - (gy1 - gy0) * v / top
+        d.rounded_rectangle([px(bx), px(by), px(bx + step * 0.64), px(gy1)], radius=px(4),
+                            fill=ACCENT if k in marks else LINE_STRONG)
+    last = gx0 + (len(values) - 1) * step + step * 0.5
+    d.text((px(last), px(gy0 - 14)), str(top), font=bahn(22, "Bold Condensed"), fill=ACCENT, anchor="md")
+    f = bahn(15, "SemiBold SemiCondensed")
+    d.text((px(gx0), px(gy1 + 22)), "Aug 2025", font=f, fill=MUTED, anchor="lm")
+    d.text((px(gx1), px(gy1 + 22)), "Nov 2026", font=f, fill=MUTED, anchor="rm")
+    d.rounded_rectangle([px(gx0), px(y1 - 34), px(gx0 + 14), px(y1 - 20)], radius=px(3), fill=ACCENT)
+    d.text((px(gx0 + 24), px(y1 - 27)), "Month with a core update rollout", font=f, fill=INK_2, anchor="lm")
+
+
 def save_scaled(im, name, size, fmt, **opts):
     out = im.resize(size, Image.LANCZOS)
     out = grain(out)
@@ -658,6 +684,15 @@ def blog_images():
     for name, size, fmt, opts in (("case-study-turbocharger-collection.jpg", (1200, 630), "JPEG", dict(quality=88, optimize=True, progressive=True)),
                                   ("case-study-turbocharger-collection.webp", (1600, 840), "WEBP", dict(quality=82, method=6)),
                                   ("case-study-turbocharger-collection-thumb.webp", (640, 336), "WEBP", dict(quality=80, method=6))):
+        save_scaled(cover, name, size, fmt, **opts)
+
+    cover, d = feature_canvas(1200, 630, 640, ("9 Google updates,", "no lasting loss"),
+                              "A US closet and storage brand kept its Search Console clicks through 16 months of core and spam updates.",
+                              note="Search Console data, August 2025 to November 2026", label="CASE STUDY")
+    clicks_card(cover, (680, 96, 1150, 538), [97, 98, 93, 86, 81, 105, 98, 104, 102, 103, 92, 97, 97, 97, 93, 133], {4, 7, 9, 15})
+    for name, size, fmt, opts in (("case-study-google-updates.jpg", (1200, 630), "JPEG", dict(quality=88, optimize=True, progressive=True)),
+                                  ("case-study-google-updates.webp", (1600, 840), "WEBP", dict(quality=82, method=6)),
+                                  ("case-study-google-updates-thumb.webp", (640, 336), "WEBP", dict(quality=80, method=6))):
         save_scaled(cover, name, size, fmt, **opts)
 
     cover, d = feature_canvas(1200, 630, 690, ("What is", "semantic SEO?"),
