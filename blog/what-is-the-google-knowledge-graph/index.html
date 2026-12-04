@@ -45,7 +45,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&display=swap">
-<link rel="stylesheet" href="/assets/css/site.css?v=c6ddb888">
+<link rel="stylesheet" href="/assets/css/site.css?v=2358d075">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {
@@ -434,13 +434,13 @@
 <p>Google introduced the Knowledge Graph under the title "things, not strings". A string is the text a person types, and a thing is the real-world entity behind that text. Google's launch post uses Taj Mahal as the example: the same two words can mean a monument or a musician, and the graph lets Google separate the two.</p>
 <h3 id="knowledge-graph-vs-knowledge-panel-vs-wikidata">Knowledge Graph vs Knowledge Panel vs Wikidata</h3>
 <p>The Knowledge Graph, a knowledge panel and Wikidata are often confused, but each does a different job. The table separates them, along with Google Business Profile.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap table-stack"><table>
 <thead><tr><th scope="col">Name</th><th scope="col">What it is</th><th scope="col">Who controls it</th></tr></thead>
 <tbody>
-<tr><td>Google Knowledge Graph</td><td>Google's private database of entities and facts</td><td>Google's automated systems</td></tr>
-<tr><td>Knowledge panel</td><td>The information box that shows those facts in search results</td><td>Google, with suggestions from verified representatives</td></tr>
-<tr><td>Wikidata</td><td>A public knowledge base that anyone can edit</td><td>Its volunteer community, under its own policies</td></tr>
-<tr><td>Google Business Profile</td><td>A business listing for Search and Maps</td><td>The verified business</td></tr>
+<tr><td data-label="Name">Google Knowledge Graph</td><td data-label="What it is">Google's private database of entities and facts</td><td data-label="Who controls it">Google's automated systems</td></tr>
+<tr><td data-label="Name">Knowledge panel</td><td data-label="What it is">The information box that shows those facts in search results</td><td data-label="Who controls it">Google, with suggestions from verified representatives</td></tr>
+<tr><td data-label="Name">Wikidata</td><td data-label="What it is">A public knowledge base that anyone can edit</td><td data-label="Who controls it">Its volunteer community, under its own policies</td></tr>
+<tr><td data-label="Name">Google Business Profile</td><td data-label="What it is">A business listing for Search and Maps</td><td data-label="Who controls it">The verified business</td></tr>
 </tbody>
 </table></div>
 <p>A knowledge panel is the visible output, and the Knowledge Graph is the store behind it. An entity can sit in the Knowledge Graph with no knowledge panel at all, because Google's systems decide when a search should show one.</p>
@@ -566,12 +566,12 @@
 </aside>
 <h2 id="how-to-check-if-an-entity-is-in-the-knowledge-graph">How to Check if an Entity Is in the Knowledge Graph</h2>
 <p>Three free checks show whether an entity has a Knowledge Graph entry, and each one answers a different question. The table compares them.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap table-stack"><table>
 <thead><tr><th scope="col">Check</th><th scope="col">How it works</th><th scope="col">What it shows</th></tr></thead>
 <tbody>
-<tr><td>Knowledge Graph Search API</td><td>Send the entity's name with a free API key</td><td>The ID, types, description and a result score for matching entities</td></tr>
-<tr><td>Knowledge Graph ID URL</td><td>Open google.com/search?kgmid= followed by the ID, such as /m/0dl567</td><td>The knowledge panel for that exact entity, a pattern Holistic SEO documents</td></tr>
-<tr><td>Name search</td><td>Search for the entity's full name</td><td>Whether a panel appears and which facts it shows</td></tr>
+<tr><td data-label="Check">Knowledge Graph Search API</td><td data-label="How it works">Send the entity's name with a free API key</td><td data-label="What it shows">The ID, types, description and a result score for matching entities</td></tr>
+<tr><td data-label="Check">Knowledge Graph ID URL</td><td data-label="How it works">Open google.com/search?kgmid= followed by the ID, such as /m/0dl567</td><td data-label="What it shows">The knowledge panel for that exact entity, a pattern Holistic SEO documents</td></tr>
+<tr><td data-label="Check">Name search</td><td data-label="How it works">Search for the entity's full name</td><td data-label="What it shows">Whether a panel appears and which facts it shows</td></tr>
 </tbody>
 </table></div>
 <p>The API is free up to 100,000 read calls per day per project, according to Google. Google also warns that the API is not suitable for production-critical services and says it is moving it to Cloud Enterprise Knowledge Graph, so it suits spot checks. The API can return an entity even when a name search shows no panel, because an entry and a panel are separate things.</p>

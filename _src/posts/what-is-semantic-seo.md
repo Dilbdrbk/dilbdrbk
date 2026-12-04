@@ -1,18 +1,20 @@
 <!--
 {
   "date": "2026-11-22",
+  "updated": "2026-12-04",
   "image": "what-is-semantic-seo",
   "imageAlt": "What is semantic SEO: a page in the middle of a meaning network linked to entities, triples, intent, topical map, schema and context.",
   "seoTitle": "What Is Semantic SEO?",
   "section": "Semantic SEO",
   "tags": ["Semantic SEO", "Entities", "Content writing"],
-  "keywords": ["semantic seo", "what is semantic seo", "semantic seo meaning", "semantic seo example", "semantic seo strategy", "semantic seo checklist", "semantic seo vs traditional seo", "how semantic seo works", "semantic seo writing"],
+  "keywords": ["semantic seo", "what is semantic seo", "semantic seo meaning", "semantic seo example", "how semantic seo works", "semantic seo strategy", "semantic seo vs traditional seo", "semantic keywords", "semantic seo tools", "benefits of semantic seo", "semantic html for seo", "semantic seo checklist", "semantic seo writing", "semantic seo in 2026"],
+  "summary": "Semantic SEO is the practice of optimizing a website for meaning, so search engines and AI answers understand the entities a page covers, the facts it states about them and the questions it answers. It replaces one keyword per page with a connected network of pages, each answering one intent in fact-based sentences.",
   "takeaways": [
-    "Semantic SEO optimizes a website for meaning: the entities it covers, the facts it states about them and the questions it answers, instead of one keyword per page.",
-    "Google's own systems read meaning, such as BERT for how words combine, neural matching for concepts and the Knowledge Graph for entities.",
-    "The core parts are entities and attributes, triples with clear predicates, word relations, a topical map, source context and structured data.",
-    "The 7-step method runs from the source context to the query network, intent groups, the topical map, answer-first writing, markup and measurement.",
-    "Semantic SEO is not keyword stuffing with synonyms: Google's John Mueller has said LSI keywords do not exist, and its spam policies list keyword stuffing as a violation."
+    "**Why it works:** Google's ranking systems interpret meaning, such as RankBrain for concepts, BERT for how words combine and passage ranking for single sections of a page.",
+    "**What it is built from:** 6 core parts, namely entities with attribute values, triples, word relations, a topical map, source context and structured data.",
+    "**How to do it:** 7 steps, from the source context and the query network to the topical map, answer-first writing, entity markup and measurement.",
+    "**Proof from my work:** A turbocharger collection page I rewrote with triples and value ranges moved from around position 20 to #1 on US Google for 3 searches, with AI Overview citations, in checks on 18 November 2026.",
+    "**What it is not:** Synonym stuffing or \"LSI keywords\". Google's John Mueller said in July 2019 that LSI keywords do not exist."
   ],
   "about": [
     {"name": "Semantic SEO"},
@@ -27,9 +29,9 @@
     {"name": "Schema.org", "sameAs": "https://www.wikidata.org/wiki/Q3475322"},
     {"name": "Latent semantic analysis", "sameAs": "https://www.wikidata.org/wiki/Q1806883"},
     {"name": "Natural language processing", "sameAs": "https://www.wikidata.org/wiki/Q30642"},
-    {"name": "WordNet", "sameAs": "https://www.wikidata.org/wiki/Q533822"},
-    {"name": "Koray Tugberk Gubur"},
-    {"name": "Holistic SEO"}
+    {"name": "Google Search Console", "sameAs": "https://www.wikidata.org/wiki/Q328216"},
+    {"name": "Turbocharger", "sameAs": "https://www.wikidata.org/wiki/Q185525"},
+    {"name": "Koray Tugberk Gubur"}
   ],
   "citations": [
     "https://developers.google.com/search/docs/appearance/ranking-systems-guide",
@@ -39,76 +41,68 @@
     "https://developers.google.com/search/docs/appearance/structured-data/sd-policies",
     "https://blog.google/products/search/search-language-understanding-bert/",
     "https://blog.google/products-and-platforms/products/search/introducing-knowledge-graph-things-not/",
-    "https://www.seroundtable.com/google-lsi-keywords-27970.html",
-    "https://www.holisticseo.digital/theoretical-seo/semantic/",
-    "https://www.holisticseo.digital/seo-research-study/semantic-search",
-    "https://www.holisticseo.digital/seo-research-study/lexical-semantics"
+    "https://www.seroundtable.com/google-lsi-keywords-27970.html"
   ]
 }
 -->
 # What Is Semantic SEO? Meaning, Examples and How to Do It
 
 Meta Title: What Is Semantic SEO?
-Meta Description: Semantic SEO optimizes a website for meaning: the entities it covers, the facts it states and the questions it answers. See the 7 steps and an example.
-
-[[answer]]
-Semantic SEO is the practice of optimizing a website for meaning, so search engines understand the entities a page covers, the facts it states about them and the questions it answers. It replaces one keyword per page with a connected network of pages, each answering one intent in clear, fact-based sentences.
-
-Semantic SEO matters because Google's ranking systems read meaning, not only matching words. Google's guide to its ranking systems describes current AI systems that interpret language and page sections, such as RankBrain, neural matching, BERT and passage ranking.
+Meta Description: Semantic SEO optimizes a website for meaning: its entities, the facts it states and the questions it answers. See the 7 steps and a #1 ranking example.
 
 [[toc]]
 
 ## What Is Semantic SEO?
 
-Semantic SEO is an approach to search engine optimization that builds a website around topics, entities and their relations instead of isolated keywords. A semantic SEO page answers the question behind a search, connects the related concepts a reader expects next and links to pages that cover each of those concepts in depth.
+Semantic SEO is an approach to search engine optimization that builds a website around topics, entities and their relations instead of isolated keywords. A semantic SEO page answers the question behind a search, connects the related concepts a reader expects next and links to the pages that cover each concept in depth.
 
-Koray Tugberk Gubur of Holistic SEO describes semantic SEO as building a meaningful content network for every entity within a subject, with factual accuracy and relevance between the terms, entities and facts. His framing puts meanings and topics ahead of single words, so a connected content network, not one page, earns relevance for a subject.
+The method in this guide follows Koray Tugberk Gubur's Topical Authority methodology, which I learned and apply on client pages. Every example below comes from my own case studies, with the clients kept anonymous.
 
-### The Meaning in Plain Words
+### Semantic SEO Meaning in Plain Words
 
-In plain words, semantic SEO means covering a topic the way an expert would explain it. A guide to running shoes for flat feet, for example, names the conditions involved, such as overpronation and fallen arches. It also names the features that help, such as arch support, and the people who advise on them, such as podiatrists.
+In plain words, semantic SEO means covering a topic the way an expert seller explains it to a buyer. A turbocharger page in my case study, for example, names the brands a buyer compares, such as Garrett and Holset, and the engines the units fit, such as Cummins and Volvo. It also states the values a buyer checks, such as the price range and the share of listings under $1,000.
 
-A keyword-first page repeats "running shoes for flat feet" in every heading and stops there. The semantic version answers the follow-up questions a runner asks next, such as how to test arch height or when to replace a shoe. It links to the pages that answer them in full.
+The keyword-first version of that page said only that the store sold turbochargers, with words such as "extensive" and "top-rated". The semantic version answers what a buyer asks next, such as which condition to buy, which engine a unit fits and what shipping costs.
 
 ### Semantic Search vs Semantic SEO
 
-Semantic search is the search engine's side: Holistic SEO defines it as search behavior that relies on the meanings of concepts, words and sentences. Google builds that ability with its language systems, and no website controls it.
+Semantic search is the search engine's side: the engine interprets the meaning of words, sentences and concepts instead of matching strings. Google builds that ability with its language systems, and no website controls it.
 
-Semantic SEO is the website's side. It shapes content, structure and markup so a semantic search engine can read the meaning quickly and match the page to the right searches. In short, semantic search interprets meaning, and semantic SEO makes the meaning easy to interpret.
+Semantic SEO is the website's side. It shapes content, structure and markup so a semantic search engine reads the meaning quickly and matches the page to the right searches. In short, semantic search interprets meaning, and semantic SEO makes that meaning easy to interpret.
 
-## How Google Reads Meaning, and Why Semantic SEO Follows It
+## How Semantic SEO Works with Google's Ranking Systems
 
-Google reads meaning through several AI and knowledge systems, and semantic SEO exists because those systems reward pages whose meaning is clear. Google's guide to its ranking systems, updated 10 December 2025, describes the systems that interpret language and concepts.
+Semantic SEO works because Google reads meaning through several AI and knowledge systems, and those systems reward pages whose meaning is clear. Google's guide to its ranking systems, updated 10 December 2025, describes the systems that interpret language and concepts.
 
-| Google system | What Google says it does (ranking guide or launch post) | What it means for semantic SEO |
+| Google system | What Google says it does | What it means for semantic SEO |
 |---|---|---|
 | Knowledge Graph (launched 16 May 2012) | Stores facts about entities, introduced as "things, not strings" | Name entities clearly and state their facts consistently |
 | Hummingbird (August 2013) | A major improvement to the overall ranking systems, now retired | The shift from strings to meaning started more than a decade ago |
-| RankBrain | Helps Google understand how words relate to concepts, even when a page lacks some of the exact words in the search | Cover the concept fully, not one phrasing of it |
-| Neural matching | Understands representations of concepts in queries and pages and matches them | Write about the underlying concept, in the reader's language |
-| BERT (announced 25 October 2019) | Understands how combinations of words express meaning and intent | Small words, such as "to" and "for", change meaning, so write precise sentences |
+| RankBrain | Relates words to concepts, even when a page lacks some exact words in the search | Cover the concept fully, not one phrasing of it |
+| Neural matching | Matches representations of concepts in queries and pages | Write about the underlying concept, in the reader's language |
+| BERT (announced 25 October 2019) | Reads how combinations of words express meaning and intent | Small words, such as "to" and "for", change meaning, so write precise sentences |
 | Passage ranking | Identifies individual sections of a page to judge relevance | Each section must answer its own question |
 | MUM | Understands and generates language, but Google says it is not currently used for general ranking | Treat MUM claims in SEO advice with care |
 
-Google's BERT announcement shows the idea in one search. For "2019 brazil traveler to usa need a visa", earlier systems returned results about US citizens traveling to Brazil. BERT understood the word "to" and returned results for a Brazilian traveling to the US. Google said BERT would help with one in 10 searches in the US in English at launch.
+Google's BERT announcement shows the idea in one search. For "2019 brazil traveler to usa need a visa", earlier systems returned results about US citizens traveling to Brazil, while BERT read the word "to" and returned results for a Brazilian traveling to the US. Google said BERT would affect one in 10 searches in the US in English at launch.
 
 These systems share one requirement: the page must say what it means. Semantic SEO turns that requirement into a working method, from the facts on each page to the links between pages.
 
 ## Semantic SEO vs Traditional SEO
 
-Semantic SEO and traditional SEO differ in the unit they optimize. Traditional SEO optimizes a page for a keyword, while semantic SEO optimizes a network of pages for a topic and its entities. The table compares the two approaches across the parts of an SEO project.
+Semantic SEO and traditional SEO differ in the unit they optimize. Traditional SEO optimizes a page for a keyword, while semantic SEO optimizes a network of pages for a topic and its entities.
 
 | Part of the project | Traditional SEO | Semantic SEO |
 |---|---|---|
 | Research unit | A keyword with search volume | A topic, its entities and the questions searchers ask |
 | Page planning | One page per keyword | One page per intent, decided by a topical map |
 | Writing | Keyword density and exact-match phrases | Answer-first sentences with clear subjects, predicates and facts |
-| Related words | Synonyms added to reach more phrasings | Related concepts that complete the meaning, such as parts, types and causes |
+| Related words | Synonyms added to reach more phrasings | Related concepts that complete the meaning, such as parts, types and brands |
 | Structure | Isolated pages | Clusters joined by internal links with descriptive anchors |
 | Markup | Optional | Schema markup that names the entities on each page |
 | Success measure | Rankings for target keywords | Rankings across the query network, plus citations in AI answers |
 
-Traditional SEO still matters: crawling, indexing, titles and links remain the foundation of every site. Semantic SEO builds on that foundation and changes how the content and the site structure are planned.
+Semantic SEO extends keyword research rather than replacing it. Keywords still show the exact words people search with, and semantic SEO groups those keywords by meaning and intent, so each group gets the right page. Crawling, indexing, titles and links stay the foundation of every site.
 
 ### Semantic SEO vs Entity SEO
 
@@ -122,21 +116,37 @@ Semantic SEO rests on 6 core parts: entities and attributes, triples, word relat
 
 ### Entities, Attributes and Values
 
-An entity is a distinct thing or concept, such as a person, a product or a place, and an attribute is a property of that entity with a value. A turbocharger, for example, has attributes such as condition, brand and engine fit, with values such as rebuilt, Garrett and Cummins.
+An entity is a distinct thing or concept, such as a person, a product or a place, and an attribute is a property of that entity with a value. On the turbocharger page in my case study, the entity is the turbocharger, and its attributes include condition, brand and engine fit, with values such as rebuilt, Garrett and Cummins.
 
-Semantic SEO pages state these entity, attribute and value facts plainly, so a search engine can extract them without guessing. A page that lists attributes with real values reads as a reliable source, while a page of vague adjectives gives the engine nothing to store.
+Semantic SEO pages state these entity, attribute and value facts plainly, so a search engine extracts them without guessing. The rewritten turbocharger intro carries 6 values from the store's own listings:
+
+| Attribute in the intro | What the value tells the buyer |
+|---|---|
+| Price range, lowest to highest listing | The budget the collection covers |
+| Share of listings under $1,000 | How much of the range fits a common repair budget |
+| Engine size range in liters | Which engines the units fit, from pickups to industrial machines |
+| Share of listings with OE or cross-reference numbers | How easily a buyer matches an old part number |
+| Count of CHRA cartridges | That rebuild parts sit next to complete units |
+| Free shipping threshold | The order value that removes the shipping cost |
 
 ### Triples and Positive Predicates
 
-A triple is a fact written as subject, predicate and object, such as "a replacement turbocharger restores charge pressure". The predicate, usually a verb, carries the relation between the two entities, and Holistic SEO treats predicates as the central unit of meaning in a sentence.
+A triple is a fact written as subject, predicate and object, such as "a replacement turbocharger restores charge pressure, power and fuel economy". The predicate, usually a verb, carries the relation between the two entities, so it decides what the sentence means.
 
-Positive predicates describe what something does for the reader, such as "restores", "protects" or "lowers". Sentences built this way keep the subject close to its verb and object, which makes each fact easy to parse and easy for an AI answer to quote word for word.
+Positive predicates describe what something does for the reader, such as "restores", "removes" or "lowers". Sentences built this way keep the subject close to its verb and object, which makes each fact easy to parse and easy for an AI answer to quote word for word.
 
-### Word Relations and Meaning
+| Subject | Predicate | Object |
+|---|---|---|
+| A replacement turbocharger | restores | charge pressure, power and fuel economy |
+| A replacement turbocharger | removes | failure signs, such as black smoke and slow acceleration |
+| The store | sells | new, rebuilt and used turbochargers |
+| The turbochargers | fit | diesel engines from makers such as Cummins and Volvo |
 
-Word relations connect the vocabulary of a topic. Synonyms share a meaning, hypernyms name a broader class, hyponyms name a narrower type, and meronyms name a part of a whole, such as "compressor wheel" as a part of a turbocharger.
+### Word Relations, Semantic Similarity and Semantic Relevance
 
-Holistic SEO separates semantic similarity from semantic relevance: two words are similar when one can replace the other, and relevant when they belong to the same context without being interchangeable. "Running" and "climbing", for example, are not similar, but they are relevant because both are done with shoes. A page uses relevant terms to complete the context and similar terms only where they fit naturally.
+Word relations connect the vocabulary of a topic. Synonyms share a meaning, hypernyms name a broader class, hyponyms name a narrower type, and meronyms name a part of a whole, such as the compressor wheel as a part of a turbocharger.
+
+Semantic similarity and semantic relevance are different relations. Two words are similar when one can replace the other, such as "new" and "brand-new", and relevant when they share a context without being interchangeable, such as "turbocharger" and "Cummins". A semantic SEO page uses relevant terms to complete the context and similar terms only where they read naturally.
 
 ### Topical Maps and Topical Authority
 
@@ -148,66 +158,128 @@ Covering a topic this way builds topical authority, the trust a site earns when 
 
 Source context is the purpose of the website, the business it serves and the audience it targets, and it narrows a broad topic to the angle that matters for that site. The central entity is the main subject the whole site revolves around.
 
-The same topic is written differently for different sources. A parts store writes about turbochargers for buyers who compare conditions and prices, while a repair school writes about them for students who learn how they work. Semantic SEO keeps every page aligned with one source context, so the site's meaning stays consistent.
+The turbocharger store in my case study sells to remanufacturers, parts brokers and fleets, so its turbocharger page answers what those buyers compare: condition, price, engine fit and part numbers. A repair course on the same topic would explain how a turbocharger works instead, because its source context is teaching, not selling.
 
-### Structured Data for Semantic SEO
+### Structured Data and Semantic HTML Tags
 
-Structured data is markup, usually in JSON-LD with the Schema.org vocabulary, that labels the entities and facts on a page. Google states that it uses structured data to understand the content of a page. Google also uses it to gather information about the web and the world, such as the people, books or companies in the markup.
+Structured data is markup, usually in JSON-LD with the Schema.org vocabulary, that labels the entities and facts on a page. Google states that it uses structured data to understand the content of a page and to gather information about the web and the world, such as the people, books or companies in the markup.
 
-Semantic HTML supports the same goal at the layout level. Elements such as main, nav and article mark which part of the page holds the main content, which helps a search engine separate it from navigation and supporting content.
+Semantic HTML tags support the same goal at the layout level. Tags such as main, article, nav and h2 mark which part of the page holds the main content and how its sections nest, which helps a search engine separate the content from navigation.
+
+## What Are Semantic Keywords in SEO?
+
+Semantic keywords are the terms that share a meaning or a context with the main topic of a page, such as its synonyms, parts, types and related entities. In semantic SEO, they complete the meaning of the topic; they are not a list of variants to repeat.
+
+On the turbocharger collection page, the semantic keywords came from the entities and attributes a buyer compares:
+
+1. **Types and conditions:** new, rebuilt and used turbochargers
+2. **Brands:** turbocharger makers, such as Garrett, BorgWarner, Holset, Mitsubishi and IHI
+3. **Engines:** diesel engine makers, such as Cummins, Volvo, Caterpillar, John Deere and Detroit
+4. **Parts and identifiers:** CHRA cartridges, OE numbers and cross-reference numbers
+5. **Outcomes:** charge pressure, power and fuel economy
+
+Semantic keywords are not "LSI keywords". Latent semantic indexing is a 1980s retrieval technique, and mistake 1 below covers why the term misleads.
 
 ## How to Do Semantic SEO in 7 Steps
 
-Semantic SEO follows 7 steps: define the source context, collect the query network, group queries by intent, plan the topical map, write answer-first content, mark up the entities, then measure and expand. The steps move from the business to the searcher and back to the site structure.
+A semantic SEO strategy follows 7 steps: define the source context, collect the query network, group queries by intent, plan the topical map, write answer-first content, mark up the entities, then measure and expand. The steps move from the business to the searcher and back to the site structure.
 
 [[figure:semantic-seo-steps|1200x675|Card that lists 7 steps of semantic SEO: define the source context, collect the query network, group queries by intent, plan the topical map, write answer-first content, mark up the entities, and measure and expand.|The 7 steps of semantic SEO move from the business and its central entity to a measured, growing content network.]]
 
-**Step 1. Define the source context and central entity.** Write down what the business sells, who buys it and which subject the whole site revolves around. A diesel parts store, for example, has turbochargers as one central entity and parts buyers, such as fleets and remanufacturers, as its audience.
+**Step 1. Define the source context and central entity.** Write down what the business sells, who buys it and which subject the whole site revolves around. For the diesel parts store in my case study, turbochargers are one central entity, and remanufacturers, parts brokers and fleets are the buyers.
 
 The source context filters every later decision. A question that fits the topic but not the business, such as how turbochargers were invented, earns at most a short section, not a page.
 
-**Step 2. Collect the query network.** Gather the real questions people ask about the central entity. Holistic SEO recommends sources such as Google autocomplete, People Also Ask, related searches, YouTube suggestions, forums and the questions customers ask the business directly.
+**Step 2. Collect the query network.** Gather the real questions people ask about the central entity from sources such as Google autocomplete, People Also Ask, related searches, Search Console queries and the questions customers send the business directly.
 
-Collect phrasings as they are, without merging them yet. The way people word a search shows the intent behind it, such as "how much" for cost or "vs" for comparison.
+Collect the phrasings as they are, without merging them yet. The wording of a search shows the intent behind it, such as "how much" for cost or "vs" for comparison.
 
-**Step 3. Group queries by intent.** Sort the queries by what the searcher wants, such as a definition, a comparison, a price or a fix. The 15 intents below come from the same method I use on client topical maps, grouped by the stage of the searcher's journey.
+**Step 3. Group queries by intent.** Sort the queries by what the searcher wants, such as a definition, a comparison, a price or a fix. The 15 intents below come from the method I use on client topical maps, grouped by the stage of the searcher's journey.
 
 [[tool:intents]]
 
-Intent groups decide the page type. Questions that want to understand or compare become guides, while questions that want to buy, hire or compare prices usually belong on service or product pages.
+Intent groups decide the page type. Questions that want to understand or compare become guides, while questions that want to buy, hire or check a price belong on service, product or collection pages.
 
 **Step 4. Plan the topical map and internal links.** Turn each intent group into a page or a section, then link the pages from the broad topic down to the specific ones. A question earns its own page when it covers a different entity or task, shows real search demand and has dedicated pages ranking for it.
 
-Internal links carry meaning too. An anchor that names the target page's topic, such as "guide to creating a topical map", tells both readers and search engines what the next page covers.
+Internal links carry meaning too. An anchor that names the target page's topic, such as "guide to creating a topical map", tells readers and search engines what the next page covers.
 
-**Step 5. Write answer-first semantic content.** Answer each heading in its first sentence, then expand with facts, examples and numbers. Write each fact as a triple, keep the subject near its verb, and follow every plural noun with a concrete instance, such as "brands, such as Garrett and Holset".
+**Step 5. Write semantic SEO content answer-first.** Answer each heading in its first sentence, then expand with facts, values and examples. Write each fact as a triple, keep the subject near its verb, and follow every plural noun with a concrete instance, such as "brands, such as Garrett and Holset".
 
 Keep the main topic phrase present in every section, so each passage still makes sense when an AI answer lifts it out of the page. Paragraphs of 2 to 4 sentences keep one idea per block.
 
-**Step 6. Mark up the entities.** Add JSON-LD that names the page's main entity and the entities it mentions, linked to identifiers such as Wikidata items where they exist. Match every fact in the markup to a fact visible on the page.
+**Step 6. Mark up the entities.** Add JSON-LD that names the page's main entity and the entities it mentions, linked to identifiers such as Wikidata items where they exist. Match every fact in the markup to a fact visible on the page, and keep business details, such as name, address and phone, identical across the site and its profiles.
 
-Use semantic HTML for the layout, and keep the business details, such as name, address and phone, identical across the site and its profiles.
+**Step 7. Measure and expand.** Track rankings across the whole query network in Search Console, not only the head term, and compare fixed windows, such as the 28 days before and after a change. In my Google updates case study, a US closet and storage brand went through 9 core and spam updates with this monitoring, and none of the 5 spam updates moved its clicks by more than 3%.
 
-**Step 7. Measure and expand.** Track rankings across the whole query network in Search Console, not only the head term, and check which searches show the page in AI answers. New queries that appear in the data point to the next sections and pages.
-
-Expand the network where the data shows demand, and update existing pages before adding thin new ones. Holistic SEO warns that opening pages for every small query distorts a topical map and dilutes its ranking signals.
+Expand the network where the data shows demand, and update existing pages before adding new ones. Pages opened for every small query split relevance and blur the topical map.
 
 [[cta:inline]]
 
 ## Semantic SEO Example: A Collection Page Rewrite
 
-A semantic SEO rewrite of one e-commerce collection page shows the method on a live site. The page belonged to a US diesel parts store and sold new, rebuilt and used turbochargers.
+A semantic SEO rewrite of one e-commerce collection page shows the method on a live site. The page belongs to a US diesel parts store and sells new, rebuilt and used turbochargers.
 
-Before the rewrite, the intro opened with a superlative claim about the reliability of brand-new turbochargers and described the stock as "extensive" and "top-rated". It even said the store sold only new units, while the product grid below listed rebuilt and used ones. A search engine reading it learned only that the store sold turbochargers.
+### The Page Before the Rewrite
 
-The rewrite applied the core parts of semantic SEO:
+Before the rewrite, the intro opened with a superlative claim about the reliability of brand-new turbochargers and described the stock as "extensive" and "top-rated". It said the store sold only new units, while the product grid below listed rebuilt and used ones, and it named no brands, engines or buyers.
 
-1. **Triples:** The opening sentence states what buying a replacement turbocharger does for the engine, with positive predicates that name the gain, and it lists the outcomes a buyer wants back, such as lost power and fuel economy.
-2. **Values:** Unmeasured words gave way to ranges from the store's own listings, such as the price range, the share of listings under $1,000 and the engine sizes the units fit.
+| Element | Before the rewrite | After the rewrite |
+|---|---|---|
+| Opening sentence | A superlative claim with no evidence | A triple that names the gain, such as restored charge pressure and power |
+| Stock description | Unmeasured words, such as "extensive" | 6 values from the listings, such as the price range |
+| Product range | "New only", contradicting the grid | New, rebuilt and used, matching the grid |
+| Entities | None named | Buyers, 5 turbocharger brands and 5 engine makers |
+| Hero banner | The page name only | 4 selling points, such as units in stock and shipping terms |
+
+### What the Semantic Rewrite Changed
+
+The rewrite applied 4 core parts of semantic SEO to the intro and the hero banner:
+
+1. **Triples:** The opening sentence states what a replacement turbocharger does for the engine, with positive predicates such as "restores" and "removes".
+2. **Values:** Unmeasured words gave way to 6 values from the store's own listings, such as the share of listings under $1,000.
 3. **Entities:** The intro names the buyers, such as fleets and remanufacturers, the brands, such as Garrett and Holset, and the engine makers, such as Cummins and Volvo.
-4. **Selling points:** The hero banner gained 4 facts a buyer checks first, such as stock count and shipping terms.
+4. **Selling points:** The hero banner gained 4 facts a buyer checks first, namely units in stock, years in the diesel trade, the free shipping threshold and worldwide delivery.
 
-In my live checks on 18 November 2026, the page ranked #1 on US Google for 3 searches that match its triples, such as "new rebuilt and used turbochargers". Google's AI Overviews also cited it as a source. The [turbocharger collection page case study](/case-studies/diesel-turbocharger-collection-page/) shows the full before and after, with blurred screenshots.
+### Results in Google and AI Overviews
+
+The page moved from around position 20 onto the first page of US Google for 6 turbocharger searches, with 3 of them at #1. I checked every result live on 18 November 2026 in US Google results with personalization turned off.
+
+| US Google search | Position | AI Overview |
+|---|---|---|
+| new rebuilt and used turbochargers | #1 | Cited as a source |
+| diesel turbocharger replacement new rebuilt used | #1 | Cited as a source |
+| where to buy new rebuilt or used diesel turbochargers | #1 | Cited as a source |
+| used turbochargers for sale | #3 | Not cited |
+| rebuilt diesel turbochargers | #6 | Not cited |
+| buy diesel turbochargers | #6 | Not cited |
+
+[[figure:/assets/img/case-studies/google-ai-overview-client-source|935x440|Google AI Overview for new rebuilt and used turbochargers, with the client page blurred as the first source card.|The AI Overview for "new rebuilt and used turbochargers" lists the client page as its first source card, 18 November 2026. Client details blurred.]]
+
+The 3 searches at #1 match the triples in the intro word for word, such as "new, rebuilt and used". The old intro was still live in an August 2026 Wayback Machine capture, and the #1 positions were in place by 18 November 2026. The [turbocharger collection page case study](/case-studies/diesel-turbocharger-collection-page/) shows the full before and after, with blurred screenshots.
+
+## Benefits of Semantic SEO
+
+Semantic SEO brings 3 benefits: rankings across a query network, citations in AI answers and pages that give buyers facts they can check. Each benefit below comes from the turbocharger case study.
+
+1. **Rankings across a query network:** One rewritten page reached the first page of US Google for 6 searches, not one target keyword, with 3 of them at #1.
+2. **Citations in AI answers:** Google's AI Overviews cited the page as a source for all 3 searches at #1, and AI Mode cited it as the first source for where to buy these turbochargers.
+3. **Facts buyers can check:** The new intro gives a buyer the price range, engine fit and shipping threshold before the product grid, where the old intro gave none.
+
+Semantic SEO has no fixed timeline, and Google publishes none. Results depend on how often Google recrawls the page, the competition and how much of the topic the site already covers.
+
+## Semantic SEO Tools
+
+Semantic SEO tools fall into 4 jobs: finding the query network, reading entities, checking markup and measuring results. The table pairs each job with tools that do it.
+
+| Job | Tools | What each tool shows |
+|---|---|---|
+| Find the query network | Google autocomplete, People Also Ask, related searches | The questions and phrasings real searchers use |
+| Read entities | Google Cloud Natural Language API, Wikidata | The entities in a text with a salience score, and identifiers for sameAs links |
+| Check markup | Schema Markup Validator, Google Rich Results Test | Whether JSON-LD parses and which rich results it supports |
+| Measure results | Google Search Console | Queries, clicks, impressions and average position for each page |
+
+Two free tools on this page cover the writing side: the intent explorer in step 3 and the semantic content checker below. Both run in your browser.
 
 ## Semantic SEO Checklist
 
@@ -224,7 +296,7 @@ A semantic SEO checklist confirms that a page states its meaning clearly before 
 9. JSON-LD names the main entity and matches the visible facts.
 10. Claims name their source, and figures carry a date.
 
-The checker below tests a draft against the checks that can be measured in text. It uses the same writing rules I apply to every guide on this site and runs entirely in your browser.
+The checker below tests a draft against the checks that can be measured in text. It uses the same writing rules I apply to every guide on this site.
 
 [[tool:semcheck]]
 
@@ -232,50 +304,24 @@ The checker below tests a draft against the checks that can be measured in text.
 
 Most semantic SEO mistakes come from treating meaning as a word list. Each of the 6 mistakes below conflicts with a Google statement or with the method in this guide.
 
-1. **Chasing "LSI keywords":** Latent semantic indexing is a 1980s retrieval technique, and Google's John Mueller said in July 2019 that there is no such thing as LSI keywords. Related terms help only when they complete the meaning of the topic.
+1. **Chasing "LSI keywords":** Google's John Mueller said in July 2019 that there is no such thing as LSI keywords. Related terms help only when they complete the meaning of the topic.
 2. **Stuffing synonyms:** Repeating a phrase in many variants can still amount to keyword stuffing, which Google's spam policies define as filling a page with keywords or numbers to manipulate rankings.
-3. **Writing to a tool score:** Content tools that count terms measure word frequency, not whether the page answers the question. Holistic SEO notes that TF-IDF is of limited importance, useful mainly to see how competitors approach a subject.
-4. **Creating a page for every query:** Thin pages for small variations split relevance and confuse the topical map. A question that shares the same entity and intent belongs as a section.
-5. **Burying the answer:** A page that opens with background makes search engines and readers hunt for the fact. Passage ranking judges sections on their own, so a section that answers first is easier to match.
-6. **Marking up facts the page does not show:** Google's structured data guidelines state that markup must not describe content that is not visible to readers of the page.
+3. **Writing to a tool score:** Term-count tools measure word frequency, not whether the page answers the question, so use them only to see how competing pages cover a subject.
+4. **Creating a page for every query:** Thin pages for small variations split relevance and blur the topical map. A question that shares the same entity and intent belongs as a section.
+5. **Burying the answer:** Passage ranking judges sections on their own, so a section that opens with background is harder to match than one that answers first.
+6. **Marking up facts the page does not show:** Google's structured data guidelines state that markup must not describe content that readers cannot see on the page.
 
-Each mistake has the same fix: state the facts plainly, once, in the section where the reader expects them.
+The turbocharger page before its rewrite opened with a superlative claim instead of an answer, which is mistake 5, and its intro stated the wrong product range.
 
-## Semantic SEO for AI Search
+## Semantic SEO for AI Search in 2026
 
-Semantic SEO prepares a site for AI search because AI features compose answers from web pages and link to them as sources. Google states that AI Overviews and AI Mode surface relevant links to help people find information quickly and reliably.
+Semantic SEO stays relevant in 2026 because AI search features compose answers from web pages and link to them as sources. Google's ranking systems guide, updated in December 2025, still lists language systems such as BERT and neural matching among its current systems.
 
-Google states that AI Overviews and AI Mode may use a "query fan-out" technique, which issues multiple related searches across subtopics and data sources to build one response. Google also states that there are no additional requirements or special optimizations needed to appear in these features, and that SEO best practices remain relevant. A semantic SEO topical map already covers those subtopics, so fan-out searches are more likely to find a section of the site that answers them.
+Google states that AI Overviews and AI Mode may use a "query fan-out" technique, which issues multiple related searches across subtopics and data sources to build one response. Google also states that no additional requirements or special optimizations are needed to appear in these features, and that SEO best practices remain relevant. A semantic SEO topical map already covers those subtopics, so fan-out searches are more likely to find a section of the site that answers them.
 
-Three semantic SEO habits carry over directly. Answer-first sections give an AI system a passage that stands on its own, and triples give it a fact it can restate without losing meaning. Consistent entity facts across the web make the source easier to trust.
+The turbocharger case shows the pattern: the 3 searches where the page ranked #1 were the same 3 where the AI Overview cited it. Answer-first sections give an AI system a passage that stands on its own, and triples give it a fact it can restate without losing meaning.
 
 The [guide to getting cited by ChatGPT](/blog/how-to-get-cited-by-chatgpt/) covers the AI search side in detail, from crawler access to fan-out questions. The [Google Knowledge Graph guide](/blog/what-is-the-google-knowledge-graph/) explains how entity facts reach Google's database.
-
-## Semantic SEO FAQ
-
-### Is semantic SEO still relevant in 2026?
-
-Yes, semantic SEO remains relevant in 2026. Google's ranking systems guide, updated in December 2025, still lists language systems such as BERT and neural matching among its current systems. Google's AI features also link to the web pages they draw on.
-
-### Does semantic SEO replace keyword research?
-
-No, semantic SEO extends keyword research rather than replacing it. Keywords still show the words people search with, and semantic SEO groups them by meaning and intent, so each group gets the right page.
-
-### How long does semantic SEO take to show results?
-
-Semantic SEO has no fixed timeline, and Google publishes none. Results depend on how often Google recrawls the pages, the competition and how much of the topic the site already covers. In the case study above, the rewritten page ranked #1 for 3 searches within about 3 months of the change.
-
-### Are LSI keywords part of semantic SEO?
-
-No, LSI keywords are not part of semantic SEO, because Google's John Mueller has said that LSI keywords do not exist. Semantic SEO uses related concepts that complete the meaning of a topic, which is a different idea from adding a list of similar phrases.
-
-### Who created the semantic SEO method used here?
-
-The semantic SEO method in this guide draws on Koray Tugberk Gubur's Topical Authority methodology from Holistic SEO, which I learned and apply on client projects. Google's own documentation supports the parts it describes, such as structured data and its language systems.
-
-### Can a small website do semantic SEO?
-
-Yes, a small website can do semantic SEO, because the method scales with the number of topics, not the size of the site. A small site applies it to one central entity and the questions its buyers ask, then adds pages only where query data shows demand.
 
 ## Get a Semantic SEO Plan for Your Site
 
@@ -284,25 +330,3 @@ A semantic SEO plan maps your central entity, the questions your buyers ask and 
 The plan starts with your source context and ends with a topical map, page briefs and the internal links that connect them.
 
 [[cta:services]]
-
-## References
-
-Google documentation and statements:
-
-1. Google Search Central, [A guide to Google Search ranking systems](https://developers.google.com/search/docs/appearance/ranking-systems-guide), updated 10 December 2025
-2. Google Search Central, [Introduction to structured data markup in Google Search](https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data), updated 10 December 2025
-3. Google Search Central, [Spam policies for Google web search](https://developers.google.com/search/docs/essentials/spam-policies), updated 28 August 2026
-4. Google Search Central, [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features), updated 10 December 2025
-5. Google Search Central, [General structured data guidelines](https://developers.google.com/search/docs/appearance/structured-data/sd-policies), updated 10 July 2026
-6. Pandu Nayak, Google, [Understanding searches better than ever before](https://blog.google/products/search/search-language-understanding-bert/), 25 October 2019
-7. Amit Singhal, Google, [Introducing the Knowledge Graph: things, not strings](https://blog.google/products-and-platforms/products/search/introducing-knowledge-graph-things-not/), 16 May 2012
-
-News coverage:
-
-1. Barry Schwartz, Search Engine Roundtable, [Google: There Is No Such Thing As LSI Keywords](https://www.seroundtable.com/google-lsi-keywords-27970.html), 31 July 2019
-
-Practitioner sources:
-
-1. Koray Tugberk Gubur, Holistic SEO, [What is Semantic SEO? How to Use Semantic SEO for Better Rankings](https://www.holisticseo.digital/theoretical-seo/semantic/)
-2. Koray Tugberk Gubur, Holistic SEO, [Semantic Search for Semantic SEO: Understanding the Verbs of Life](https://www.holisticseo.digital/seo-research-study/semantic-search)
-3. Koray Tugberk Gubur, Holistic SEO, [Importance of Lexical Semantics and Semantic Similarity for SEO](https://www.holisticseo.digital/seo-research-study/lexical-semantics)

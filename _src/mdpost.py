@@ -98,8 +98,13 @@ def table(rows: list[str]) -> str:
     cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows]
     head, body = cells[0], [r for r in cells[1:] if not all(re.fullmatch(r":?-{3,}:?", c) for c in r)]
     th = "".join(f'<th scope="col">{inline(c)}</th>' for c in head)
-    tr = "\n".join("<tr>" + "".join(f"<td>{inline(c)}</td>" for c in r) + "</tr>" for r in body)
-    return f'<div class="table-wrap"><table>\n<thead><tr>{th}</tr></thead>\n<tbody>\n{tr}\n</tbody>\n</table></div>'
+    # data-label repeats the column name, so phones can show each row as a labelled card.
+    labels = [html.escape(html.unescape(re.sub(r"<[^>]+>", "", inline(c))), quote=True) for c in head]
+    tr = "\n".join(
+        "<tr>" + "".join(f'<td data-label="{labels[i] if i < len(labels) else ""}">{inline(c)}</td>' for i, c in enumerate(r)) + "</tr>"
+        for r in body
+    )
+    return f'<div class="table-wrap table-stack"><table>\n<thead><tr>{th}</tr></thead>\n<tbody>\n{tr}\n</tbody>\n</table></div>'
 
 
 def convert(raw: str, block) -> dict:

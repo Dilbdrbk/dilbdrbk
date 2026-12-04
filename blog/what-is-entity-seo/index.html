@@ -41,7 +41,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&display=swap">
-<link rel="stylesheet" href="/assets/css/site.css?v=c6ddb888">
+<link rel="stylesheet" href="/assets/css/site.css?v=2358d075">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {
@@ -433,12 +433,12 @@
 <p>Google's Search Quality Rater Guidelines give a second example. According to the September 2025 guidelines, the query [ada] has three common interpretations: the Americans with Disabilities Act, the American Dental Association and the American Diabetes Association. The guidelines rate none of the three official homepages as Fully Meets, because no interpretation dominates. Entity SEO removes this doubt on a page by naming the entity clearly and stating the attributes that set it apart.</p>
 <h3 id="attributes-values-and-relationships">Attributes, Values and Relationships</h3>
 <p>Search engines store facts about an entity as triples. Each triple joins an entity, an attribute and a value, such as Nepal, capital and Kathmandu. Holistic SEO calls this structure the entity-attribute-value (EAV) model.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap table-stack"><table>
 <thead><tr><th scope="col">Entity</th><th scope="col">Attribute</th><th scope="col">Value</th></tr></thead>
 <tbody>
-<tr><td>Nepal</td><td>Capital</td><td>Kathmandu</td></tr>
-<tr><td>Nepal</td><td>Highest point</td><td>Mount Everest</td></tr>
-<tr><td>Nepal</td><td>Currency</td><td>Nepalese rupee</td></tr>
+<tr><td data-label="Entity">Nepal</td><td data-label="Attribute">Capital</td><td data-label="Value">Kathmandu</td></tr>
+<tr><td data-label="Entity">Nepal</td><td data-label="Attribute">Highest point</td><td data-label="Value">Mount Everest</td></tr>
+<tr><td data-label="Entity">Nepal</td><td data-label="Attribute">Currency</td><td data-label="Value">Nepalese rupee</td></tr>
 </tbody>
 </table></div>
 <p>A relationship links two entities, such as Kathmandu and Nepal through the attribute "capital". According to Holistic SEO, the attributes on a page define its context more than the entity name does. A page about the Nepalese rupee and a page about Mount Everest share the entity Nepal, but they serve different searches.</p>
@@ -548,14 +548,14 @@
 <p>Google's 2015 Knowledge-Based Trust research, led by Xin Luna Dong, scored 119 million webpages by the correctness of their facts. The score barely tracked PageRank: 14 of 15 known gossip websites ranked in the top 15% by PageRank but in the bottom 50% by factual trust. Google has not confirmed this method as a ranking factor, so entity SEO treats it as research context and not as a rule.</p>
 <h2 id="entity-seo-vs-keyword-seo-vs-semantic-seo">Entity SEO vs Keyword SEO vs Semantic SEO</h2>
 <p>Entity SEO, keyword SEO and semantic SEO overlap, but each approach optimizes a different unit. The table compares the 3 approaches on 5 points.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap table-stack"><table>
 <thead><tr><th scope="col">Point</th><th scope="col">Keyword SEO</th><th scope="col">Entity SEO</th><th scope="col">Semantic SEO</th></tr></thead>
 <tbody>
-<tr><td>Unit of optimization</td><td>A query string, such as "dentist kathmandu"</td><td>A thing with an ID, such as a dental clinic</td><td>A topic and its network of meanings</td></tr>
-<tr><td>Relevance signal</td><td>Matching words and close variants</td><td>Clear entities, attributes and relations</td><td>Coverage, context and links between pages</td></tr>
-<tr><td>Planning tool</td><td>Keyword list</td><td>Entity and attribute map</td><td>Topical map</td></tr>
-<tr><td>Typical output</td><td>One page per keyword group</td><td>Pages and markup that define entities</td><td>A connected set of pages around a topic</td></tr>
-<tr><td>The query [ada]</td><td>One string to match</td><td>Three separate entities to tell apart</td><td>Context that shows which meaning a page serves</td></tr>
+<tr><td data-label="Point">Unit of optimization</td><td data-label="Keyword SEO">A query string, such as "dentist kathmandu"</td><td data-label="Entity SEO">A thing with an ID, such as a dental clinic</td><td data-label="Semantic SEO">A topic and its network of meanings</td></tr>
+<tr><td data-label="Point">Relevance signal</td><td data-label="Keyword SEO">Matching words and close variants</td><td data-label="Entity SEO">Clear entities, attributes and relations</td><td data-label="Semantic SEO">Coverage, context and links between pages</td></tr>
+<tr><td data-label="Point">Planning tool</td><td data-label="Keyword SEO">Keyword list</td><td data-label="Entity SEO">Entity and attribute map</td><td data-label="Semantic SEO">Topical map</td></tr>
+<tr><td data-label="Point">Typical output</td><td data-label="Keyword SEO">One page per keyword group</td><td data-label="Entity SEO">Pages and markup that define entities</td><td data-label="Semantic SEO">A connected set of pages around a topic</td></tr>
+<tr><td data-label="Point">The query [ada]</td><td data-label="Keyword SEO">One string to match</td><td data-label="Entity SEO">Three separate entities to tell apart</td><td data-label="Semantic SEO">Context that shows which meaning a page serves</td></tr>
 </tbody>
 </table></div>
 <p>Holistic SEO treats entities as one layer of semantic SEO, next to context, topical maps and query networks. Ahrefs argues that entity SEO is simply good SEO. Both views lead to the same practice: name entities clearly, state their facts and connect related pages. The <a href="/blog/what-is-semantic-seo/">guide to semantic SEO</a> covers the wider approach, from triples and word relations to topical maps. The guide to <a href="/blog/entity-seo-vs-keyword-seo/">entity SEO vs keyword SEO</a> compares the first 2 approaches in depth, with Google's documentation and research on both.</p>

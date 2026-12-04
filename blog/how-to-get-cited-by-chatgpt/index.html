@@ -46,7 +46,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&display=swap">
-<link rel="stylesheet" href="/assets/css/site.css?v=c6ddb888">
+<link rel="stylesheet" href="/assets/css/site.css?v=2358d075">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {
@@ -441,12 +441,12 @@
 <p>A citation comes from live retrieval at the moment a person asks a question. ChatGPT searches the web, reads the pages it finds and links the ones it uses, so a page can earn citations once it is reachable and indexed, without waiting for a new model release.</p>
 <h3 id="citations-mentions-and-training-data">Citations, Mentions and Training Data</h3>
 <p>A citation, a mention and training data are three different outcomes for a website. The table compares them.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap table-stack"><table>
 <thead><tr><th scope="col">Outcome</th><th scope="col">What it is</th><th scope="col">What controls it</th></tr></thead>
 <tbody>
-<tr><td>Citation</td><td>A linked source in an AI answer that used web search</td><td>Search crawlers, such as OAI-SearchBot, and the page's relevance to the searches run</td></tr>
-<tr><td>Mention</td><td>A brand or site named in the answer text, with or without a link</td><td>What the retrieved pages and the model already say about the entity</td></tr>
-<tr><td>Training data</td><td>Content a model learned from before release</td><td>Training crawlers, such as GPTBot and ClaudeBot</td></tr>
+<tr><td data-label="Outcome">Citation</td><td data-label="What it is">A linked source in an AI answer that used web search</td><td data-label="What controls it">Search crawlers, such as OAI-SearchBot, and the page's relevance to the searches run</td></tr>
+<tr><td data-label="Outcome">Mention</td><td data-label="What it is">A brand or site named in the answer text, with or without a link</td><td data-label="What controls it">What the retrieved pages and the model already say about the entity</td></tr>
+<tr><td data-label="Outcome">Training data</td><td data-label="What it is">Content a model learned from before release</td><td data-label="What controls it">Training crawlers, such as GPTBot and ClaudeBot</td></tr>
 </tbody>
 </table></div>
 <p>A site can block training crawlers and still earn citations, because OpenAI and Anthropic run separate crawlers for training and for search.</p>
@@ -455,26 +455,26 @@
 <p>ChatGPT does not send a prompt to a search engine word for word. OpenAI explains that ChatGPT typically rewrites a question into one or more targeted queries, reviews the first results, and then sends more specific follow-up queries. In OpenAI's example, a question about drugs that target CCR8 becomes the search "CCR8 immunotherapy drug development 2025", followed by a narrower search for one drug candidate.</p>
 <h3 id="which-openai-crawlers-affect-citations">Which OpenAI Crawlers Affect Citations?</h3>
 <p>OpenAI runs three user agents, and only one of them decides whether a site can appear in ChatGPT search answers. The table lists all three as OpenAI describes them.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap table-stack"><table>
 <thead><tr><th scope="col">User agent</th><th scope="col">What it does</th><th scope="col">Effect of blocking it in robots.txt</th></tr></thead>
 <tbody>
-<tr><td>OAI-SearchBot</td><td>Surfaces websites in ChatGPT's search features</td><td>The site does not appear in ChatGPT search answers, though it can still show as a navigational link</td></tr>
-<tr><td>GPTBot</td><td>Crawls content that may train OpenAI's foundation models</td><td>The content is excluded from training, with no effect on search</td></tr>
-<tr><td>ChatGPT-User</td><td>Visits pages for actions a user starts, such as opening a link</td><td>robots.txt rules may not apply, and it does not decide search inclusion</td></tr>
+<tr><td data-label="User agent">OAI-SearchBot</td><td data-label="What it does">Surfaces websites in ChatGPT's search features</td><td data-label="Effect of blocking it in robots.txt">The site does not appear in ChatGPT search answers, though it can still show as a navigational link</td></tr>
+<tr><td data-label="User agent">GPTBot</td><td data-label="What it does">Crawls content that may train OpenAI's foundation models</td><td data-label="Effect of blocking it in robots.txt">The content is excluded from training, with no effect on search</td></tr>
+<tr><td data-label="User agent">ChatGPT-User</td><td data-label="What it does">Visits pages for actions a user starts, such as opening a link</td><td data-label="Effect of blocking it in robots.txt">robots.txt rules may not apply, and it does not decide search inclusion</td></tr>
 </tbody>
 </table></div>
 <p>OpenAI states that its systems take about 24 hours to adjust after a robots.txt change for search. A site that wants to be cited in ChatGPT allows OAI-SearchBot first.</p>
 <h2 id="what-sources-do-ai-overviews-ai-mode-and-other-llms-cite">What Sources Do AI Overviews, AI Mode and Other LLMs Cite?</h2>
 <p>Each AI search engine cites pages from its own search index or search partner, so the index decides which pages can be cited at all. The table maps the 6 main engines to their sources and crawlers.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap table-stack"><table>
 <thead><tr><th scope="col">AI engine</th><th scope="col">Where it finds sources</th><th scope="col">Crawler to allow</th></tr></thead>
 <tbody>
-<tr><td>ChatGPT search</td><td>Third-party search providers, such as Microsoft, plus OpenAI's own crawl</td><td>OAI-SearchBot</td></tr>
-<tr><td>Google AI Overviews and AI Mode</td><td>Google's Search index, through query fan-out</td><td>Googlebot</td></tr>
-<tr><td>Gemini app</td><td>Google Search, through grounding</td><td>Googlebot</td></tr>
-<tr><td>Microsoft Copilot</td><td>Bing's search index</td><td>Bingbot</td></tr>
-<tr><td>Perplexity</td><td>Perplexity's own index</td><td>PerplexityBot</td></tr>
-<tr><td>Claude</td><td>Anthropic's search crawl and Brave Search</td><td>Claude-SearchBot</td></tr>
+<tr><td data-label="AI engine">ChatGPT search</td><td data-label="Where it finds sources">Third-party search providers, such as Microsoft, plus OpenAI's own crawl</td><td data-label="Crawler to allow">OAI-SearchBot</td></tr>
+<tr><td data-label="AI engine">Google AI Overviews and AI Mode</td><td data-label="Where it finds sources">Google's Search index, through query fan-out</td><td data-label="Crawler to allow">Googlebot</td></tr>
+<tr><td data-label="AI engine">Gemini app</td><td data-label="Where it finds sources">Google Search, through grounding</td><td data-label="Crawler to allow">Googlebot</td></tr>
+<tr><td data-label="AI engine">Microsoft Copilot</td><td data-label="Where it finds sources">Bing's search index</td><td data-label="Crawler to allow">Bingbot</td></tr>
+<tr><td data-label="AI engine">Perplexity</td><td data-label="Where it finds sources">Perplexity's own index</td><td data-label="Crawler to allow">PerplexityBot</td></tr>
+<tr><td data-label="AI engine">Claude</td><td data-label="Where it finds sources">Anthropic's search crawl and Brave Search</td><td data-label="Crawler to allow">Claude-SearchBot</td></tr>
 </tbody>
 </table></div>
 <p>The pattern is the same for every engine: a page has to be crawled and indexed by the engine's source before any content quality decides whether it gets cited.</p>

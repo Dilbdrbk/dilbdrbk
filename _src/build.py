@@ -726,7 +726,8 @@ def post_block(name: str, args: list[str]) -> str:
     if name == "figure":
         stem, size, alt, caption = args
         width, height = size.split("x")
-        src = asset(f"{BLOG_IMG}/{stem}.webp")
+        # A stem that starts with "/" is a site path, such as a case study image.
+        src = asset(f"{stem}.webp" if stem.startswith("/") else f"{BLOG_IMG}/{stem}.webp")
         return (
             f'<figure class="post-figure"><img src="{src}" width="{width}" height="{height}" alt="{esc(alt)}" '
             f'loading="lazy" decoding="async"><figcaption>{esc(caption)}</figcaption></figure>'
@@ -1068,12 +1069,15 @@ def share_html(post: dict) -> str:
 
 
 def takeaways_html(post: dict) -> str:
-    """Key takeaways box at the top of the article, from the post header's `takeaways`."""
+    """Key takeaways box at the top of the article, from the post header's `takeaways`.
+    With a `summary`, it becomes a hybrid summary: the direct answer first, then the key facts."""
     if not post.get("takeaways"):
         return ""
     items = "\n".join(f'        <li>{icon("check")}<span>{mdpost.inline(t)}</span></li>' for t in post["takeaways"])
+    title = "Summary" if post.get("summary") else "Key takeaways"
+    lead = f'\n      <p class="post-takeaways-lead">{mdpost.inline(post["summary"])}</p>' if post.get("summary") else ""
     return f"""<aside class="post-takeaways" aria-labelledby="takeaways-title">
-      <p class="post-takeaways-title" id="takeaways-title">Key takeaways</p>
+      <p class="post-takeaways-title" id="takeaways-title">{title}</p>{lead}
       <ul>
 {items}
       </ul>

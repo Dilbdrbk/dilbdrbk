@@ -44,7 +44,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&display=swap">
-<link rel="stylesheet" href="/assets/css/site.css?v=c6ddb888">
+<link rel="stylesheet" href="/assets/css/site.css?v=2358d075">
 <script>document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">
 {
@@ -465,19 +465,19 @@
 <h2 id="what-is-the-difference-between-entity-seo-and-keyword-seo">What Is the Difference Between Entity SEO and Keyword SEO?</h2>
 <p>Entity SEO and keyword SEO optimize different units. Keyword SEO works with search strings, the exact words people type, and entity SEO works with the real-world things behind those strings, such as a city, a medical treatment or a phone model.</p>
 <p>The table compares the 2 approaches on 10 points.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap table-stack"><table>
 <thead><tr><th scope="col">Point</th><th scope="col">Keyword SEO</th><th scope="col">Entity SEO</th></tr></thead>
 <tbody>
-<tr><td>Unit of optimization</td><td>A search string, such as "jaguar top speed"</td><td>A thing with an ID, such as the jaguar, Wikidata Q35694</td></tr>
-<tr><td>Identifier</td><td>None: the string itself</td><td>A knowledge base ID, such as a Wikidata Q-ID or a Knowledge Graph ID</td></tr>
-<tr><td>Question it answers</td><td>Which words do people search with?</td><td>Which thing do those words mean?</td></tr>
-<tr><td>Research input</td><td>Search volume, autocomplete, People Also Ask and Search Console queries</td><td>Knowledge bases, entity attributes and related entities</td></tr>
-<tr><td>Relevance signal</td><td>The page contains the words of the search</td><td>The page names the entity and states its facts</td></tr>
-<tr><td>Page planning</td><td>One page per keyword group</td><td>One page per entity or attribute that earns a page</td></tr>
-<tr><td>Internal links</td><td>Descriptive anchor text that matches the target topic</td><td>Links that follow entity relations, such as a model to its brand</td></tr>
-<tr><td>Structured data</td><td>Optional</td><td>Describes the entity, with sameAs links to its other profiles</td></tr>
-<tr><td>Typical failure</td><td>Keyword stuffing and near-duplicate variant pages</td><td>Ambiguous names and markup that differs from the page</td></tr>
-<tr><td>Measurement</td><td>Impressions, clicks and positions per query</td><td>Knowledge Graph entry, knowledge panel and AI answer mentions</td></tr>
+<tr><td data-label="Point">Unit of optimization</td><td data-label="Keyword SEO">A search string, such as "jaguar top speed"</td><td data-label="Entity SEO">A thing with an ID, such as the jaguar, Wikidata Q35694</td></tr>
+<tr><td data-label="Point">Identifier</td><td data-label="Keyword SEO">None: the string itself</td><td data-label="Entity SEO">A knowledge base ID, such as a Wikidata Q-ID or a Knowledge Graph ID</td></tr>
+<tr><td data-label="Point">Question it answers</td><td data-label="Keyword SEO">Which words do people search with?</td><td data-label="Entity SEO">Which thing do those words mean?</td></tr>
+<tr><td data-label="Point">Research input</td><td data-label="Keyword SEO">Search volume, autocomplete, People Also Ask and Search Console queries</td><td data-label="Entity SEO">Knowledge bases, entity attributes and related entities</td></tr>
+<tr><td data-label="Point">Relevance signal</td><td data-label="Keyword SEO">The page contains the words of the search</td><td data-label="Entity SEO">The page names the entity and states its facts</td></tr>
+<tr><td data-label="Point">Page planning</td><td data-label="Keyword SEO">One page per keyword group</td><td data-label="Entity SEO">One page per entity or attribute that earns a page</td></tr>
+<tr><td data-label="Point">Internal links</td><td data-label="Keyword SEO">Descriptive anchor text that matches the target topic</td><td data-label="Entity SEO">Links that follow entity relations, such as a model to its brand</td></tr>
+<tr><td data-label="Point">Structured data</td><td data-label="Keyword SEO">Optional</td><td data-label="Entity SEO">Describes the entity, with sameAs links to its other profiles</td></tr>
+<tr><td data-label="Point">Typical failure</td><td data-label="Keyword SEO">Keyword stuffing and near-duplicate variant pages</td><td data-label="Entity SEO">Ambiguous names and markup that differs from the page</td></tr>
+<tr><td data-label="Point">Measurement</td><td data-label="Keyword SEO">Impressions, clicks and positions per query</td><td data-label="Entity SEO">Knowledge Graph entry, knowledge panel and AI answer mentions</td></tr>
 </tbody>
 </table></div>
 <p>Both columns describe the same page from 2 sides. A page about root canal costs needs the words people search with, such as "root canal cost" and "price of a root canal", and the facts that define the entity, such as the procedure, the usual price range and the factors that change the price.</p>
@@ -540,14 +540,14 @@
 <h2 id="how-keywords-entities-attributes-and-intent-fit-together">How Keywords, Entities, Attributes and Intent Fit Together</h2>
 <p>Most searches combine an entity, an attribute and an intent. The search "how much does a root canal cost" names an entity (root canal treatment, Wikidata Q905815), an attribute (cost) and an intent (a Know query, often before a booking). Keyword SEO captures the wording of the search, and entity SEO captures its meaning.</p>
 <p>The table breaks 5 searches into their parts.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap table-stack"><table>
 <thead><tr><th scope="col">Search</th><th scope="col">Entity</th><th scope="col">Attribute</th><th scope="col">Intent</th></tr></thead>
 <tbody>
-<tr><td>jaguar top speed</td><td>The jaguar (Q35694) or Jaguar, the car brand (Q21170490)</td><td>Top speed</td><td>Know Simple</td></tr>
-<tr><td>how much does a root canal cost</td><td>Root canal treatment (Q905815)</td><td>Cost</td><td>Know</td></tr>
-<tr><td>mount everest height</td><td>Mount Everest (Q513)</td><td>Elevation</td><td>Know Simple</td></tr>
-<tr><td>iphone 17 battery life</td><td>iPhone 17 (Q136193312)</td><td>Battery life</td><td>Know</td></tr>
-<tr><td>dentist near me open now</td><td>Dentist (Q27349), as a type of local business</td><td>Location and opening hours</td><td>Visit-in-person</td></tr>
+<tr><td data-label="Search">jaguar top speed</td><td data-label="Entity">The jaguar (Q35694) or Jaguar, the car brand (Q21170490)</td><td data-label="Attribute">Top speed</td><td data-label="Intent">Know Simple</td></tr>
+<tr><td data-label="Search">how much does a root canal cost</td><td data-label="Entity">Root canal treatment (Q905815)</td><td data-label="Attribute">Cost</td><td data-label="Intent">Know</td></tr>
+<tr><td data-label="Search">mount everest height</td><td data-label="Entity">Mount Everest (Q513)</td><td data-label="Attribute">Elevation</td><td data-label="Intent">Know Simple</td></tr>
+<tr><td data-label="Search">iphone 17 battery life</td><td data-label="Entity">iPhone 17 (Q136193312)</td><td data-label="Attribute">Battery life</td><td data-label="Intent">Know</td></tr>
+<tr><td data-label="Search">dentist near me open now</td><td data-label="Entity">Dentist (Q27349), as a type of local business</td><td data-label="Attribute">Location and opening hours</td><td data-label="Intent">Visit-in-person</td></tr>
 </tbody>
 </table></div>
 <p>Holistic SEO defines a query network as a collection of query clusters, where each cluster is a collection of related queries, and it uses search volume to choose the seed query of each cluster. Koray Tugberk Gubur sets the priority plainly: the "keyword gap" matters less than the "information gap". The <a href="/expertise/#term-query-network">query network</a> entry in this website's glossary gives a short definition.</p>
@@ -642,13 +642,13 @@
 <p>Search Console counts this traffic as well. According to Google Search Central, clicks from AI Overviews and AI Mode appear in the Performance report within the Web search type, together with other Google Search traffic.</p>
 <h3 id="what-industry-studies-show">What Industry Studies Show</h3>
 <p>Industry studies show that AI Overviews often cite pages from Google's organic top 10, but the share ranges from about 17% to 76% depending on the study, its date and its method:</p>
-<div class="table-wrap"><table>
+<div class="table-wrap table-stack"><table>
 <thead><tr><th scope="col">Study</th><th scope="col">Published</th><th scope="col">Sample</th><th scope="col">Result</th></tr></thead>
 <tbody>
-<tr><td>Ahrefs</td><td>July 2025</td><td>1.9 million citations from 1 million AI Overviews, top 3 citations each</td><td>76.1% of citations came from top-10 pages</td></tr>
-<tr><td>seoClarity</td><td>October 2025</td><td>362,000 US desktop queries with AI Overviews</td><td>90% of AI Overviews cited at least one top-10 page</td></tr>
-<tr><td>BrightEdge</td><td>February 2026</td><td>A tracked keyword set of undisclosed size</td><td>About 17% of citations came from top-10 pages</td></tr>
-<tr><td>Ahrefs</td><td>March 2026</td><td>4 million AI Overview URLs across 863,000 searches</td><td>37.9% of citations came from the top 10 positions</td></tr>
+<tr><td data-label="Study">Ahrefs</td><td data-label="Published">July 2025</td><td data-label="Sample">1.9 million citations from 1 million AI Overviews, top 3 citations each</td><td data-label="Result">76.1% of citations came from top-10 pages</td></tr>
+<tr><td data-label="Study">seoClarity</td><td data-label="Published">October 2025</td><td data-label="Sample">362,000 US desktop queries with AI Overviews</td><td data-label="Result">90% of AI Overviews cited at least one top-10 page</td></tr>
+<tr><td data-label="Study">BrightEdge</td><td data-label="Published">February 2026</td><td data-label="Sample">A tracked keyword set of undisclosed size</td><td data-label="Result">About 17% of citations came from top-10 pages</td></tr>
+<tr><td data-label="Study">Ahrefs</td><td data-label="Published">March 2026</td><td data-label="Sample">4 million AI Overview URLs across 863,000 searches</td><td data-label="Result">37.9% of citations came from the top 10 positions</td></tr>
 </tbody>
 </table></div>
 <p>The studies agree that top-10 pages are cited often but far from always. Ahrefs links its own drop from 76.1% to 37.9% to the move of AI Overviews to Gemini 3 in January 2026 and to a larger, better-parsed dataset, so the 2 figures are not a like-for-like trend.</p>
@@ -685,16 +685,16 @@
 <h2 id="worked-example-keywords-and-entities-on-an-everest-base-camp-trek-page">Worked Example: Keywords and Entities on an Everest Base Camp Trek Page</h2>
 <p>A trekking agency in Nepal shows how entity SEO and keyword SEO change one page when it follows the 7 steps. Its keyword research collects searches such as "everest base camp trek cost", "ebc trek price" and "everest base camp trek difficulty". Its entity map names the Everest Base Camp Trek (Wikidata Q1950455), Sagarmatha National Park (Q2211959), Lukla (Q389190) and Mount Everest (Q513).</p>
 <p>The table compares a keyword-first version of the page with a combined version.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap table-stack"><table>
 <thead><tr><th scope="col">Element</th><th scope="col">Keyword-first page</th><th scope="col">Combined keyword and entity page</th></tr></thead>
 <tbody>
-<tr><td>Title</td><td>"Everest Base Camp Trek, EBC Trek, Everest Trek Cost"</td><td>"Everest Base Camp Trek: Route, Cost, Permits and Best Season"</td></tr>
-<tr><td>Opening</td><td>Repeats "everest base camp trek" 3 times</td><td>Answers what the trek is, where it starts and what it costs in one short paragraph</td></tr>
-<tr><td>Coverage</td><td>One page for each keyword variant, such as "ebc trek" and "everest base camp hike"</td><td>One page with sections for the route, the cost, the permits, the season and altitude risks</td></tr>
-<tr><td>Entities named</td><td>Only the keyword</td><td>The trek, Sagarmatha National Park, Lukla and Mount Everest, each named in full</td></tr>
-<tr><td>Internal links</td><td>Exact-match anchors that repeat the keyword</td><td>Links to related pages, such as a Lukla flight guide, with anchors that name each entity</td></tr>
-<tr><td>Structured data</td><td>None</td><td>Markup that names the trek and links its entities to Wikidata with sameAs</td></tr>
-<tr><td>Search wording</td><td>Kept</td><td>Kept: the searched words still appear in headings and answers</td></tr>
+<tr><td data-label="Element">Title</td><td data-label="Keyword-first page">"Everest Base Camp Trek, EBC Trek, Everest Trek Cost"</td><td data-label="Combined keyword and entity page">"Everest Base Camp Trek: Route, Cost, Permits and Best Season"</td></tr>
+<tr><td data-label="Element">Opening</td><td data-label="Keyword-first page">Repeats "everest base camp trek" 3 times</td><td data-label="Combined keyword and entity page">Answers what the trek is, where it starts and what it costs in one short paragraph</td></tr>
+<tr><td data-label="Element">Coverage</td><td data-label="Keyword-first page">One page for each keyword variant, such as "ebc trek" and "everest base camp hike"</td><td data-label="Combined keyword and entity page">One page with sections for the route, the cost, the permits, the season and altitude risks</td></tr>
+<tr><td data-label="Element">Entities named</td><td data-label="Keyword-first page">Only the keyword</td><td data-label="Combined keyword and entity page">The trek, Sagarmatha National Park, Lukla and Mount Everest, each named in full</td></tr>
+<tr><td data-label="Element">Internal links</td><td data-label="Keyword-first page">Exact-match anchors that repeat the keyword</td><td data-label="Combined keyword and entity page">Links to related pages, such as a Lukla flight guide, with anchors that name each entity</td></tr>
+<tr><td data-label="Element">Structured data</td><td data-label="Keyword-first page">None</td><td data-label="Combined keyword and entity page">Markup that names the trek and links its entities to Wikidata with sameAs</td></tr>
+<tr><td data-label="Element">Search wording</td><td data-label="Keyword-first page">Kept</td><td data-label="Combined keyword and entity page">Kept: the searched words still appear in headings and answers</td></tr>
 </tbody>
 </table></div>
 <p>The combined page keeps every searched word and adds the facts that tell search engines which trek, which park and which starting point the page covers.</p>
@@ -717,15 +717,15 @@
 </ol>
 <h2 id="how-to-measure-entity-seo-and-keyword-seo">How to Measure Entity SEO and Keyword SEO</h2>
 <p>Keyword SEO and entity SEO need different measurements, and a combined strategy tracks both. The table lists 6 measurements and the tool for each.</p>
-<div class="table-wrap"><table>
+<div class="table-wrap table-stack"><table>
 <thead><tr><th scope="col">What to measure</th><th scope="col">Tool</th><th scope="col">What it shows</th></tr></thead>
 <tbody>
-<tr><td>Clicks, impressions, CTR and average position per query</td><td>Google Search Console Performance report</td><td>Keyword visibility, including AI Overviews and AI Mode traffic in the Web search type</td></tr>
-<tr><td>Positions for priority searches</td><td>A rank tracker</td><td>Ranking changes for target keywords</td></tr>
-<tr><td>Whether an entity has a Knowledge Graph entry</td><td>Google Knowledge Graph Search API</td><td>The entity's ID, type and description, with a result score that shows how well it matched the request</td></tr>
-<tr><td>How a text's entities are read</td><td>Google Cloud Natural Language API, version 1</td><td>Recognized entities and their salience scores, as a diagnostic</td></tr>
-<tr><td>Whether a knowledge panel appears</td><td>A Google search for the entity's name</td><td>Panel presence and the facts it shows</td></tr>
-<tr><td>Mentions and links in AI answers</td><td>Manual checks in AI Overviews, AI Mode and AI assistants, such as ChatGPT</td><td>Whether the site or brand appears as a source</td></tr>
+<tr><td data-label="What to measure">Clicks, impressions, CTR and average position per query</td><td data-label="Tool">Google Search Console Performance report</td><td data-label="What it shows">Keyword visibility, including AI Overviews and AI Mode traffic in the Web search type</td></tr>
+<tr><td data-label="What to measure">Positions for priority searches</td><td data-label="Tool">A rank tracker</td><td data-label="What it shows">Ranking changes for target keywords</td></tr>
+<tr><td data-label="What to measure">Whether an entity has a Knowledge Graph entry</td><td data-label="Tool">Google Knowledge Graph Search API</td><td data-label="What it shows">The entity's ID, type and description, with a result score that shows how well it matched the request</td></tr>
+<tr><td data-label="What to measure">How a text's entities are read</td><td data-label="Tool">Google Cloud Natural Language API, version 1</td><td data-label="What it shows">Recognized entities and their salience scores, as a diagnostic</td></tr>
+<tr><td data-label="What to measure">Whether a knowledge panel appears</td><td data-label="Tool">A Google search for the entity's name</td><td data-label="What it shows">Panel presence and the facts it shows</td></tr>
+<tr><td data-label="What to measure">Mentions and links in AI answers</td><td data-label="Tool">Manual checks in AI Overviews, AI Mode and AI assistants, such as ChatGPT</td><td data-label="What it shows">Whether the site or brand appears as a source</td></tr>
 </tbody>
 </table></div>
 <p>Search Console also supports a simple entity check. Filter the Performance report for queries that contain the entity's name and for queries that do not contain the page's main keyword: growth in the second group is a sign that Google matches the page to related meanings, not only to its exact words. Google describes the Knowledge Graph Search API as unsuitable for production-critical use, so it suits spot checks.</p>
