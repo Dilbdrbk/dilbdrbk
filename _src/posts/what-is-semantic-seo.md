@@ -210,7 +210,9 @@ Keep the main topic phrase present in every section, so each passage still makes
 
 **Step 6. Mark up the entities.** Add JSON-LD that names the page's main entity and the entities it mentions, linked to identifiers such as Wikidata items where they exist. Match every fact in the markup to a fact visible on the page, and keep business details, such as name, address and phone, identical across the site and its profiles.
 
-**Step 7. Measure and expand.** Track rankings across the whole query network in Search Console, not only the head term, and compare fixed windows, such as the 28 days before and after a change. In my Google updates case study, a US closet and storage brand went through 9 core and spam updates with this monitoring, and none of the 5 spam updates moved its clicks by more than 3%.
+**Step 7. Measure and expand.** Track rankings across the whole query network in Search Console, not only the head term, and compare fixed windows, such as the 28 days before and after a change.
+
+[[proof:From my case study|A US closet and storage brand kept its Google traffic through 9 core and spam updates.|I ran a technical audit every month and compared Search Console clicks in the 28 days before and after each rollout. November 2026 was the best month of the 16.|9~Google updates monitored;3%~largest spam update change;133~clicks a day in November 2026|/case-studies/google-core-and-spam-updates/|Read the Google updates case study]]
 
 Expand the network where the data shows demand, and update existing pages before adding new ones. Pages opened for every small query split relevance and blur the topical map.
 
@@ -219,6 +221,8 @@ Expand the network where the data shows demand, and update existing pages before
 ## Semantic SEO Example: A Collection Page Rewrite
 
 A semantic SEO rewrite of one e-commerce collection page shows the method on a live site. The page belongs to a US diesel parts store and sells new, rebuilt and used turbochargers.
+
+[[proof:From my case study|A turbocharger collection page moved from around position 20 to #1 on US Google.|The rewrite changed only the intro and the hero banner, with triples, attribute values and named entities.|6~searches on page 1;3~searches at #1;3~AI Overview citations|/case-studies/diesel-turbocharger-collection-page/|Read the turbocharger case study]]
 
 ### The Page Before the Rewrite
 
@@ -243,7 +247,7 @@ The rewrite applied 4 core parts of semantic SEO to the intro and the hero banne
 
 ### Results in Google and AI Overviews
 
-The page moved from around position 20 onto the first page of US Google for 6 turbocharger searches, with 3 of them at #1. I checked every result live on 18 November 2026 in US Google results with personalization turned off.
+I checked every result live on 18 November 2026 in US Google with personalization turned off. The table lists each turbocharger search with its position and whether the AI Overview cited the page.
 
 | US Google search | Position | AI Overview |
 |---|---|---|
@@ -256,7 +260,7 @@ The page moved from around position 20 onto the first page of US Google for 6 tu
 
 [[figure:/assets/img/case-studies/google-ai-overview-client-source|935x440|Google AI Overview for new rebuilt and used turbochargers, with the client page blurred as the first source card.|The AI Overview for "new rebuilt and used turbochargers" lists the client page as its first source card, 18 November 2026. Client details blurred.]]
 
-The 3 searches at #1 match the triples in the intro word for word, such as "new, rebuilt and used". The old intro was still live in an August 2026 Wayback Machine capture, and the #1 positions were in place by 18 November 2026. The [turbocharger collection page case study](/case-studies/diesel-turbocharger-collection-page/) shows the full before and after, with blurred screenshots.
+The 3 searches at #1 match the triples in the intro word for word, such as "new, rebuilt and used". The old intro was still live in an August 2026 Wayback Machine capture, and the #1 positions were in place by 18 November 2026.
 
 ## Benefits of Semantic SEO
 

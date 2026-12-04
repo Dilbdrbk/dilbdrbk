@@ -1548,6 +1548,20 @@ html:not(.js) .js-only { display: none !important; }
 }
 
 .post-figure img { width: 100%; border: 1px solid var(--line); border-radius: 14px; }
+
+/* First-hand proof cards: case study results inside a post. */
+.post-proof { margin: 1.8em 0; padding: 22px 24px; border: 1px solid var(--line-strong); border-left: 4px solid var(--accent); border-radius: 18px; background: var(--bg-raise); }
+.post-body .post-proof p { margin: 0; }
+.post-body .post-proof .post-proof-label { margin-bottom: 8px; color: var(--accent); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; line-height: 1.4; text-transform: uppercase; }
+.post-body .post-proof .post-proof-head { color: var(--ink); font-size: 1.25rem; font-weight: 700; line-height: 1.35; }
+.post-proof-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 8px; margin-top: 16px; }
+@media (max-width: 480px) { .post-proof { padding: 18px; } .post-proof-stats > div { padding: 10px; } .post-body .post-proof .post-proof-value { font-size: 1.4rem; } .post-body .post-proof .post-proof-key { font-size: 0.8125rem; } }
+.post-proof-stats > div { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.post-body .post-proof .post-proof-value { color: var(--accent); font-size: 1.75rem; font-weight: 800; line-height: 1.1; }
+.post-body .post-proof .post-proof-key { margin-top: 4px; color: var(--ink-2); font-size: 0.875rem; line-height: 1.35; }
+.post-body .post-proof .post-proof-text { margin-top: 14px; color: var(--ink-2); font-size: 1rem; line-height: 1.6; }
+.post-body .post-proof-link { display: inline-block; margin-top: 12px; color: var(--accent); font-weight: 700; }
+.post-body .post-proof-link::after { content: " \2192"; }
 .post-body figcaption { margin-top: 12px; color: var(--muted); font-size: 0.8125rem; line-height: 1.45; text-align: center; }
 .policy .post-figure { margin: 26px 0; }
 .policy .post-figure figcaption { margin-top: 12px; color: var(--muted); font-size: 0.8125rem; line-height: 1.45; text-align: center; }

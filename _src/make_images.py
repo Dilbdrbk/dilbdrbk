@@ -280,6 +280,64 @@ def feature_canvas(W, H, split, question, answer, note=None, label="ENTITY SEO G
     return im, d
 
 
+def qa_cover(question, answer, proof, label="SEMANTIC SEO GUIDE", W=1200, H=630, split=700):
+    """Question and answer of the H1 on the left, a case study proof card on the right.
+    `question` is two lines (the second one lime); `proof` is (headline, subline, rows, note)."""
+    im = Image.new("RGB", (px(W), px(H)), BG)
+    d = ImageDraw.Draw(im)
+    for y in (64, H - 64):
+        d.line([(0, px(y)), (px(W), px(y))], fill=LINE, width=R)
+    logo = to_height(wordmark(), px(30))
+    im.paste(logo, (px(60), px(17)), logo)
+    tracked(d, (px(W - 60), px(32)), label, bahn(15, "SemiBold"), MUTED, px(3), anchor="rm")
+
+    tag = bahn(14, "SemiBold")
+    def badge(y, letter, solid, text):
+        box = [px(60), px(y), px(96), px(y + 36)]
+        if solid:
+            d.rounded_rectangle(box, radius=px(9), fill=ACCENT)
+        else:
+            d.rounded_rectangle(box, radius=px(9), outline=ACCENT, width=px(2))
+        d.text((px(78), px(y + 18)), letter, font=bahn(20, "Bold"), fill=INK_DARK if solid else ACCENT, anchor="mm")
+        tracked(d, (px(110), px(y + 18)), text, tag, MUTED, px(2.6))
+
+    badge(92, "Q", True, "THE QUESTION")
+    size = 92
+    while max(bahn(size, "Bold Condensed").getlength(q) for q in question) > px(split - 110) and size > 60:
+        size -= 2
+    qf = bahn(size, "Bold Condensed")
+    d.text((px(60), px(140)), question[0], font=qf, fill=INK, anchor="la")
+    d.text((px(60), px(140 + size * 0.96)), question[1], font=qf, fill=ACCENT, anchor="la")
+
+    top = 140 + size * 1.96 + 22
+    badge(top, "A", False, "THE ANSWER")
+    af = bahn(25, "SemiCondensed")
+    y = px(top + 52)
+    for line in wrap(answer, af, px(split - 110)):
+        d.text((px(60), y), line, font=af, fill=INK_2, anchor="la")
+        y += px(34)
+
+    d.line([(px(split), px(64)), (px(split), px(H - 64))], fill=LINE, width=R)
+    x0, x1, y0, y1 = split + 40, W - 60, 94, H - 94
+    d.rounded_rectangle([px(x0), px(y0), px(x1), px(y1)], radius=px(22), fill=RAISE, outline=LINE_STRONG, width=R)
+    headline, subline, rows, note = proof
+    tracked(d, (px(x0 + 28), px(y0 + 32)), "FROM MY CASE STUDY", bahn(14, "SemiBold"), ACCENT, px(2.6))
+    d.text((px(x0 + 26), px(y0 + 54)), headline, font=bahn(96, "Bold Condensed"), fill=ACCENT, anchor="la")
+    d.text((px(x0 + 28), px(y0 + 166)), subline, font=bahn(22, "SemiCondensed"), fill=INK_2, anchor="la")
+    ry = y0 + 214
+    for value, text in rows:
+        d.line([(px(x0 + 28), px(ry)), (px(x1 - 28), px(ry))], fill=LINE, width=R)
+        d.text((px(x0 + 28), px(ry + 33)), value, font=bahn(30, "Bold Condensed"), fill=INK, anchor="lm")
+        d.text((px(x0 + 86), px(ry + 33)), text, font=bahn(20, "SemiCondensed"), fill=INK_2, anchor="lm")
+        ry += 64
+    d.text((px(x0 + 28), px(y1 - 24)), note, font=bahn(16, "SemiCondensed"), fill=MUTED, anchor="lm")
+
+    small = bahn(19, "SemiCondensed")
+    d.text((px(60), px(H - 32)), "Dil Bahadur B.K.  /  Semantic SEO Specialist", font=small, fill=MUTED, anchor="lm")
+    d.text((px(W - 60), px(H - 32)), "dilbdrbk.com.np/blog", font=small, fill=INK, anchor="rm")
+    return im, d
+
+
 def meaning_graph(d, cx, cy):
     """A page at the centre of the six parts of semantic SEO, linked to each other in a ring."""
     labels = ["Entities", "Triples", "Intent", "Topical map", "Schema", "Context"]
@@ -695,10 +753,12 @@ def blog_images():
                                   ("case-study-google-updates-thumb.webp", (640, 336), "WEBP", dict(quality=80, method=6))):
         save_scaled(cover, name, size, fmt, **opts)
 
-    cover, d = feature_canvas(1200, 630, 690, ("What is", "semantic SEO?"),
-                              "Optimizing a site for meaning: its entities, the facts it states and the questions it answers.",
-                              label="SEMANTIC SEO GUIDE")
-    meaning_graph(d, 945, 315)
+    cover, d = qa_cover(("What is", "semantic SEO?"),
+                        "Optimizing a website for meaning, so search engines and AI answers understand its entities, "
+                        "the facts it states and the questions it answers.",
+                        ("#20 to #1", "A turbocharger page, from around position 20", [("6", "searches on page 1"), ("3", "searches at #1"),
+                                                                          ("3", "AI Overview citations")],
+                         "Live checks, 18 November 2026"))
     save_scaled(cover, "what-is-semantic-seo.jpg", (1200, 630), "JPEG", quality=88, optimize=True, progressive=True)
     save_scaled(cover, "what-is-semantic-seo.webp", (1600, 840), "WEBP", quality=82, method=6)
     save_scaled(cover, "what-is-semantic-seo-thumb.webp", (640, 336), "WEBP", quality=80, method=6)

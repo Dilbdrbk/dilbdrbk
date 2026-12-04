@@ -732,6 +732,22 @@ def post_block(name: str, args: list[str]) -> str:
             f'<figure class="post-figure"><img src="{src}" width="{width}" height="{height}" alt="{esc(alt)}" '
             f'loading="lazy" decoding="async"><figcaption>{esc(caption)}</figcaption></figure>'
         )
+    if name == "proof":
+        # A highlighted card for first-hand results: label|headline|text|stats|href|link text,
+        # with stats written as "value~label;value~label".
+        label, head, text, stats, href, link = (args + [""] * 6)[:6]
+        cells = "".join(
+            f'<div><p class="post-proof-value">{esc(v)}</p><p class="post-proof-key">{esc(k)}</p></div>'
+            for v, k in (s.split("~", 1) for s in stats.split(";") if "~" in s)
+        )
+        return (
+            f'<aside class="post-proof"><p class="post-proof-label">{esc(label or "From my case study")}</p>'
+            f'<p class="post-proof-head">{mdpost.inline(head)}</p>'
+            + (f'<div class="post-proof-stats">{cells}</div>' if cells else "")
+            + (f'<p class="post-proof-text">{mdpost.inline(text)}</p>' if text else "")
+            + (f'<a class="post-proof-link" href="{esc(href)}">{esc(link or "Read the case study")}</a>' if href else "")
+            + "</aside>"
+        )
     if name in ("tool", "chart"):
         return (BLOCKS / f"{name}-{args[0]}.html").read_text(encoding="utf-8").strip()
     raise ValueError(f"unknown block [[{name}]]")
