@@ -77,7 +77,7 @@ CHAT_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><pat
 LAYOUT_UPDATED = "2026-11-23"
 
 PAGES = [
-    dict(path="/", body="home.html", crumb="Home", updated="2026-12-03", kind="home",
+    dict(path="/", body="home.html", crumb="Home", updated="2026-12-12", kind="home",
          title="Semantic SEO Specialist in Nepal | Dil Bahadur B.K.",
          description="Dil Bahadur B.K., a semantic SEO specialist in Nepal, earns Google rankings, AI Overview mentions and LLM citations through entity maps and technical SEO."),
     dict(path="/about/", body="about.html", crumb="About", updated="2026-12-03", kind="profile",
@@ -136,9 +136,9 @@ PAGES = [
          og_image_alt="Case study: a diesel turbocharger collection page moved from around position 20 to #1 on US Google, with AI Overview citations.",
          title="Collection Page SEO Case Study | Dil Bahadur B.K.",
          description="A diesel parts store's turbocharger page went from position 20 to #1 on US Google, with AI Overview citations, after an intro rewritten as triples."),
-    dict(path="/videos/", body="videos.html", crumb="Videos", updated="2026-11-23", kind="page", videos=True,
-         og_image="/assets/img/videos/one-minute-seo-fixes-02-block-gptbot-not-oai-searchbot.jpg",
-         og_image_alt="One-Minute SEO Fixes episode 2: blocking AI bots, with a robots.txt that disallows GPTBot and OAI-SearchBot.",
+    dict(path="/videos/", body="videos.html", crumb="Videos", updated="2026-12-12", kind="page", videos=True,
+         og_image="/assets/img/videos/one-minute-seo-fixes-12-how-a-machine-reads-your-page.jpg",
+         og_image_alt="One-Minute SEO Fixes episode 12: how a machine reads your page, in five NLP steps.",
          title="SEO Videos: One-Minute SEO Fixes | Dil Bahadur B.K.",
          description="One-Minute SEO Fixes is a short video series: each episode shows one SEO, entity or AI search fix in under a minute, with the source it comes from."),
     dict(path="/editorial-policy/", body="editorial-policy.html", crumb="Editorial Policy", updated="2026-10-29", kind="page",
@@ -831,6 +831,123 @@ CHECKLISTS = [
 
 # One-Minute SEO Fixes videos, newest first. Files are self-hosted, so no third-party player or tracking loads.
 VIDEOS = [
+    dict(slug="one-minute-seo-fixes-14-discover-ai-slop", ep="14", date="2026-12-04", seconds=56, theme="Google Discover",
+         title="Discover Now Filters AI Slop: A 3-Point Check",
+         description="Google slides shown at Search Central Live Zurich on 4 December 2026 say Discover now uses Search signals that target AI slop. "
+                     "The 3-point check covers pages made for readers, honest titles and images at least 1,200 pixels wide.",
+         source=("Google Search Central, Discover and your website", "https://developers.google.com/search/docs/appearance/google-discover"),
+         transcript="Scaling AI articles to chase Google Discover? Read this first. At Search Central Live in Zurich on December 4, a Google slide said "
+                    "Discover is now aligned to Search signals that precisely target AI slop. Another slide showed a gate: content that breaks policy, "
+                    "or fails a quality check, gets filtered out before it reaches the feed. Google's own Discover page already says it uses many of "
+                    "the same signals as Search to find helpful, people-first content. So, our three-point Discover check. One. Is it made for readers, "
+                    "not just made at scale? Cut the pages nobody would miss. Two. Is the title honest? Google says no clickbait, and no misleading "
+                    "titles or images. Three. Is the image big? Google recommends at least 1,200 pixels wide, with max image preview set to large. "
+                    "The slides come via Search Engine Journal. The check is ours. Everything else comes straight from Google."),
+    dict(slug="one-minute-seo-fixes-12-how-a-machine-reads-your-page", ep="12", date="2026-12-04", seconds=64, theme="Semantic SEO",
+         title="How a Machine Reads Your Page: 5 NLP Steps for Writers",
+         description="Five NLP steps, from words to intent, each with an everyday example and one check for your page: lexical, syntax, semantic, "
+                     "discourse and pragmatic. Each step ends on what Google says about search terms, neural matching, passage ranking or BERT.",
+         source=("Google Search Central, A guide to Google Search ranking systems", "https://developers.google.com/search/docs/appearance/ranking-systems-guide"),
+         guide=("/blog/what-is-semantic-seo/", "Guide to semantic SEO"),
+         transcript="Writing pages that need to rank? If a machine can't understand your page, it can't match it to the right searches. Here are the "
+                    "five NLP steps it reads in. Follow them while you write. One. Lexical: words and their forms. Running is run, plus an ending. "
+                    "Google says using your readers' search terms could help you perform in search. Two. Syntax: who did what. The dog chased the cat. "
+                    "Google says useful, well written content likely matters more than any other tip in its SEO guide. Three. Semantic: meaning. Apple, "
+                    "the fruit or the company? Google's neural matching matches concepts in pages and searches. Four. Discourse: linked sentences. Sara "
+                    "bought a phone. She loves it. Google's passage ranking reads page sections to judge relevance. Five. Pragmatic: intent. Can you open "
+                    "the window? That is a request. Google's BERT reads how word combinations express meaning and intent. Google does not publish its "
+                    "full pipeline, so treat this as a model. The checks are ours. The quotes are Google's."),
+    dict(slug="one-minute-seo-fixes-10-google-sandbox", ep="10", date="2026-12-02", seconds=59, theme="New sites",
+         title="Is Your Client's Site in the Google Sandbox?",
+         description="The Google sandbox is an SEO theory from 2004, and Google's John Mueller has said there is no sandbox. "
+                     "A 3-question check in URL Inspection, the Performance report and Manual Actions shows whether a new site is new or broken.",
+         source=("Google Search Central, Get your website on Google", "https://developers.google.com/search/docs/fundamentals/get-on-google"),
+         guide=("/blog/topical-authority-vs-domain-authority/", "Guide to topical and domain authority"),
+         transcript="Handling a client's new site that will not rank? Before you blame the Google sandbox, know this. What is the sandbox? It is an SEO "
+                    "theory from 2004: a new site ranks for a few weeks, then drops, as if Google keeps it in a sandbox until it earns trust. But "
+                    "Google's John Mueller has said it plainly: there is no sandbox. What Google does say: it can take a few weeks for Google to notice a "
+                    "new site, and some changes can take several months to show. So, our three-question check. New, or broken? One. Is the page "
+                    "indexed? Check URL Inspection. Not indexed is a crawl problem, not a sandbox. Two. Are impressions slowly climbing in the "
+                    "Performance report? Then it is just new. Keep publishing. Three. Any manual action? Open the Manual Actions report. So, what do you "
+                    "tell your client? Not a sandbox. It is new, or broken, and now you can show which. The check is ours. Everything else comes "
+                    "straight from Google."),
+    dict(slug="one-minute-seo-fixes-08-ai-overviews-off-switch", ep="08", date="2026-12-01", seconds=58, theme="AI Overviews",
+         title="The AI Overviews Off Switch: Two Switches, Two Jobs",
+         description="Search Console's Search generative AI setting removes a site from AI Overviews and AI Mode, while Google-Extended in robots.txt "
+                     "controls AI training. Made on 1 December 2026, before the UK regulator's 3 December deadline for the opt-out.",
+         source=("Search Console Help, Search generative AI control", "https://support.google.com/webmasters/answer/16908024"),
+         guide=("/how-search-works/", "How Google Search works"),
+         transcript="Google now has an off switch for AI Overviews. But there are two AI switches, and they do different jobs. The UK competition "
+                    "regulator now requires Google to let publishers opt out of its AI search features, with no downranking elsewhere. The deadline is "
+                    "December third. Google's switch is already live, worldwide. In Search Console, open Settings, then Search generative AI. Exclude "
+                    "your site, and you get no links, traffic or impressions from AI Overviews or AI Mode. But that switch does not stop AI training. "
+                    "Training is Google-Extended, a rule in robots.txt. And blocking Google-Extended does not take you out of AI Overviews. Google adds: "
+                    "content from other sites will still appear, and it may look similar to yours. So our read: the switch removes your link, not the "
+                    "answer. Check the Generative AI performance report before you flip it. The read is ours. Everything else comes straight from Google "
+                    "and the UK regulator."),
+    dict(slug="one-minute-seo-fixes-07-brand-only-growth", ep="07", date="2026-11-30", seconds=52, theme="Search Console",
+         title="Is Your SEO Growth Only Your Brand?",
+         description="Search Console's branded queries filter splits searches for your name from everything else. Compare non-branded clicks "
+                     "with the same three months last year to see whether SEO reaches people who did not know you yet.",
+         source=("Google Search Central Blog, Introducing the branded queries filter in Search Console", "https://developers.google.com/search/blog/2025/11/search-console-branded-filter"),
+         transcript="Your Google clicks are going up. But are new people finding you, or only people who already know your name? Search Console has a "
+                    "branded queries filter. Branded means searches with your brand name, its typos, or your own products. Non-branded is everything "
+                    "else. Google says non-branded queries show how new users find your content, people who had no plan to visit your site. So here is "
+                    "our brand-only check. In the Performance report, pick Non-branded. Compare the last three months with the same three months last "
+                    "year. If total clicks grew but non-branded did not, your growth came from people who already knew you. Your SEO is not reaching new "
+                    "people yet. Two notes. The filter is AI-assisted, so a few queries may be sorted wrong. And it does not change your rankings. It "
+                    "only shows them. The check is ours. Everything else comes straight from Google's own docs."),
+    dict(slug="one-minute-seo-fixes-06-fake-ai-authors-backfire", ep="06", date="2026-11-30", seconds=46, theme="E-E-A-T",
+         title="Fake AI Authors Backfire: The Real-Person Test",
+         description="Google's helpful content guide calls AI headshots, made-up names and false credentials a form of deception. "
+                     "The real-person test asks whether a stranger can find the author anywhere else, such as a profile, other bylines or a talk.",
+         source=("Google Search Central, Creating helpful, reliable, people-first content", "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"),
+         guide=("/editorial-policy/", "How my guides are written and checked"),
+         transcript="Using an AI headshot and a made-up expert name on your blog? Google calls that deception. Its helpful content guide says "
+                    "fabricating creator profiles, with AI-generated headshots, made-up names, or false credentials, is a form of deception. And "
+                    "deception makes a page untrustworthy, to people and to Google's automated systems. Google calls it a signal of a low-quality page. "
+                    "So here is our real-person test. Can a stranger find this author anywhere else? A real profile, other bylines, a talk? If not, do "
+                    "not invent one. Use a real person, with real experience. And if AI helped write the post, Google suggests saying so, where readers "
+                    "would expect it. The test is ours. Everything else comes straight from Google's guidelines."),
+    dict(slug="one-minute-seo-fixes-05-where-are-my-review-stars", ep="05", date="2026-12-02", seconds=55, theme="Structured data",
+         title="Where Are My Review Stars? A 2-Question Check",
+         description="Google does not show review stars for reviews a business controls about itself, even with schema or an embedded review widget. "
+                     "Store stars come from Google store ratings in Merchant Center, and product reviews on product pages can still qualify.",
+         source=("Google Search Central, Review snippet structured data", "https://developers.google.com/search/docs/appearance/structured-data/review-snippet"),
+         guide=("/serp-snippet-preview/", "SERP snippet preview tool"),
+         transcript="Added five-star review schema to your homepage? Google will not show those stars. Its review snippet rules say: when a business "
+                    "controls the reviews about itself, pages with Local Business or Organization markup are not eligible for review stars. That "
+                    "includes reviews shown through an embedded Google or Facebook review widget. So, our two-question check. Is the review about you, "
+                    "on your own site? Then no stars, schema or not. Is your rating hard-coded, with no reviews people can see on the page? Google says "
+                    "do not mark up content readers cannot see. Breaking these rules can bring a manual action that removes your rich results. Want "
+                    "stars for your store? Those come from Google store ratings, managed in Merchant Center, not from schema. You usually need about one "
+                    "hundred reviews from the last two years. Product reviews, on product pages, can still qualify. The check is ours. Everything else "
+                    "comes straight from Google's guidelines."),
+    dict(slug="one-minute-seo-fixes-04-stop-fixing-every-404", ep="04", date="2026-11-30", seconds=55, theme="Crawling",
+         title="Stop Fixing Every 404 in Search Console",
+         description="Google says 404s for pages that are gone do not hurt overall indexing or ranking. Three questions decide whether to restore, "
+                     "redirect with a 301 or leave a 404, and the takeaway is that Google can only obey what it can crawl.",
+         source=("Google Search Central, Troubleshoot Google Search crawling errors", "https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors"),
+         guide=("/seo-audit-checklist/", "SEO audit checklist"),
+         transcript="Stop fixing every 404 in Search Console. On November 27, Google said 404s for pages that are gone do not hurt your site's overall "
+                    "indexing or ranking. And known 404s don't drain crawl budget. Ask three questions. Removed by mistake? Put it back. Moved, or a "
+                    "true replacement? 301 redirect it there. Neither? Leave the 404, and drop the URL from your sitemap. Two traps. Redirecting dead "
+                    "pages to your home page? Google calls that a soft 404. Blocking them in robots.txt? Google cannot see the 404. Same day, Google "
+                    "added: taking a URL out of your sitemap does not stop Google from indexing it. Use noindex. Our takeaway: Google can only obey what "
+                    "it can crawl. Block a URL, and it never sees your 404 or your noindex. The three questions and the takeaway are ours. The rules "
+                    "are Google's."),
+    dict(slug="one-minute-seo-fixes-03-google-ranking-hub", ep="03", date="2026-11-25", seconds=44, theme="Core updates",
+         title="Google Will Warn You Before a Core Update",
+         description="Google's Search ranking hub, published on 24 November 2026, says significant ranking updates get advance notice. "
+                     "Subscribe to the Search Status Dashboard feed, and send update feedback from Search Console with your queries and example URLs.",
+         source=("Google Search Central, Our principles for ranking results", "https://developers.google.com/search/docs/ranking/principles-for-ranking-results"),
+         guide=("/blog/what-is-a-google-core-update/", "Guide to Google core updates"),
+         transcript="Google says it will warn you before a core update. On November 24, Google published its Search ranking hub, and it says "
+                    "significant ranking updates get advance notice. The December 2026 core update is already pre-announced, with no exact date yet. "
+                    "So do two things. First, subscribe to the Search Status Dashboard feed. The dashboard lists pre-announcements, start dates and "
+                    "completion notices. Second, if an update hits your site, verified owners can send feedback in Search Console. Click Submit "
+                    "Feedback, and name the update as a hashtag, with your queries and example URLs. One limit: Google reviews feedback in aggregate, "
+                    "and says it doesn't lead to manual ranking adjustments for individual URLs."),
     dict(slug="one-minute-seo-fixes-02-block-gptbot-not-oai-searchbot", ep="02", date="2026-11-23", seconds=39, theme="ChatGPT search",
          title="Block GPTBot, Not OAI-SearchBot (ChatGPT Search Visibility)",
          description="OpenAI gives two separate robots.txt controls: GPTBot for model training and OAI-SearchBot for ChatGPT search. "
@@ -856,33 +973,45 @@ VIDEOS = [
 ]
 
 
-def video_slider_html() -> str:
-    """Video hub: one vertical card per episode in the shared card slider, with source, guide and transcript."""
-    cards = []
-    for v in VIDEOS:
-        poster = asset(f'/assets/img/videos/{v["slug"]}.webp')
-        mp4 = asset(f'/assets/video/{v["slug"]}.mp4')
-        cards.append(
-            f'<li class="video-card" id="ep{v["ep"]}">'
+def video_card(v: dict, home: bool = False) -> str:
+    """One vertical episode card. The hub card carries the transcript; the home card links to it instead."""
+    poster = asset(f'/assets/img/videos/{v["slug"]}.webp')
+    mp4 = asset(f'/assets/video/{v["slug"]}.mp4')
+    guide = (f'<p class="video-guide"><a class="arrow-link" href="{v["guide"][0]}">{esc(v["guide"][1])}</a></p>'
+             if v.get("guide") and not home else "")
+    extra = (f'<p class="video-guide"><a class="arrow-link" href="/videos/#ep{v["ep"]}">Source and transcript</a></p>' if home else
+             f'<details class="video-transcript"><summary>Transcript</summary><p>{esc(v["transcript"])}</p></details>')
+    source = "" if home else f'<p class="video-source">Source: <a href="{esc(v["source"][1])}" rel="noopener" target="_blank">{esc(v["source"][0])}</a></p>'
+    return (f'<li class="video-card"{"" if home else f' id="ep{v["ep"]}"'}>'
             f'<div class="video-frame"><video controls preload="none" playsinline width="1080" height="1920" poster="{poster}" '
             f'aria-label="One-Minute SEO Fixes episode {v["ep"]}: {esc(v["title"])}"><source src="{mp4}" type="video/mp4"></video></div>'
             f'<div class="video-text">'
             f'<p class="video-meta"><span>Episode {v["ep"]}</span><span>{v["seconds"]} seconds</span><span>{esc(v["theme"])}</span></p>'
-            f'<h3 class="video-title">{esc(v["title"])}</h3>'
+            f'<{"h3"} class="video-title">{esc(v["title"])}</h3>'
             f'<p class="video-desc">{esc(v["description"])}</p>'
-            f'<p class="video-source">Source: <a href="{esc(v["source"][1])}" rel="noopener" target="_blank">{esc(v["source"][0])}</a></p>'
-            f'<p class="video-guide"><a class="arrow-link" href="{v["guide"][0]}">{esc(v["guide"][1])}</a></p>'
-            f'<details class="video-transcript"><summary>Transcript</summary><p>{esc(v["transcript"])}</p></details>'
+            f'{source}{guide}{extra}'
             f'</div></li>')
+
+
+def video_slider_html(home: bool = False) -> str:
+    """Video hub: one vertical card per episode in the shared card slider, with source, guide and transcript.
+    Home: only the HOME_VIDEOS picks, each linking back to its hub card."""
+    picks = [v for ep in HOME_VIDEOS for v in VIDEOS if v["ep"] == ep] if home else VIDEOS
+    cards = [video_card(v, home) for v in picks]
+    label = "Featured One-Minute SEO Fixes episodes" if home else "One-Minute SEO Fixes episodes, newest first"
     prev = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
     nxt = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
     return ('<div class="edge video-slider" data-carousel>\n'
-            '<ul class="edge-track video-track" role="list" tabindex="0" aria-label="One-Minute SEO Fixes episodes, newest first">\n'
+            f'<ul class="edge-track video-track" role="list" tabindex="0" aria-label="{label}">\n'
             + "\n".join(cards) + "\n</ul>\n"
             '<div class="edge-nav js-only">'
             f'<button class="edge-btn" type="button" data-dir="-1" aria-label="Previous video">{prev}</button>'
             f'<button class="edge-btn" type="button" data-dir="1" aria-label="Next video">{nxt}</button>'
             '</div>\n</div>')
+
+
+# Episodes featured on the home page, in this order. Each links to its card on /videos/.
+HOME_VIDEOS = ["12", "08", "10", "05"]
 
 
 def video_nodes(page: dict) -> list[dict]:
@@ -1237,6 +1366,8 @@ def build() -> None:
         "caseStudyCards": case_study_cards_html(),
         "caseStudyFeature": case_study_cards_html(wide=True),
         "videoSlider": video_slider_html(),
+        "homeVideos": video_slider_html(home=True),
+        "videoCount": str(len(VIDEOS)),
         "email": SITE["email"],
         "phone": SITE["phone"],
         "phoneHref": SITE["phoneHref"],
