@@ -21,6 +21,10 @@
 - [Google Updates](https://dilbdrbk.com.np/case-studies/google-core-and-spam-updates/): A US closet and storage brand kept its Google clicks through 9 core and spam updates in 16 months, with monthly technical audits and update monitoring.
 - [Turbocharger Collection Page](https://dilbdrbk.com.np/case-studies/diesel-turbocharger-collection-page/): A diesel parts store's turbocharger page went from position 20 to #1 on US Google, with AI Overview citations, after an intro rewritten as triples.
 - [Videos](https://dilbdrbk.com.np/videos/): One-Minute SEO Fixes is a short video series: each episode shows one SEO, entity or AI search fix in under a minute, with the source it comes from.
+- [Games](https://dilbdrbk.com.np/games/): Free semantic SEO games teach entities, attributes, triples and search intent one level at a time, with a source behind every answer. No sign-up needed.
+- [Entity or Keyword?](https://dilbdrbk.com.np/games/entity-or-keyword/): Sort 12 cards into entities, attributes and search phrases in this free semantic SEO game, with a Wikidata ID behind every answer.
+- [Glossary Match](https://dilbdrbk.com.np/games/glossary-match/): Match 12 semantic SEO terms, such as entity, triple, Knowledge Graph and sameAs, to their meanings in a free game with a source for each definition.
+- [Triple Builder](https://dilbdrbk.com.np/games/triple-builder/): Turn plain sentences into subject, predicate and object triples, the way a knowledge graph stores facts, in a free game sourced from Wikidata.
 - [Editorial Policy](https://dilbdrbk.com.np/editorial-policy/): How Dil Bahadur B.K. researches, fact-checks and updates every SEO guide: a six-tier source hierarchy, claim-by-claim checks, AI use and corrections.
 - [Privacy Policy](https://dilbdrbk.com.np/privacy-policy/): The privacy policy of dilbdrbk.com.np: no cookies, no analytics and no stored form data, plus what Cloudflare, GitHub Pages and Google Fonts process.
 

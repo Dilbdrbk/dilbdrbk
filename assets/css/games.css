@@ -1,0 +1,115 @@
+/* Semantic SEO Games on dilbdrbk.com.np/games/.
+   Loaded only on the games pages. Every rule is scoped to .ssg, so nothing here touches
+   the rest of the site. Shared with the standalone repo Dilbdrbk/semantic-seo-games
+   (same class names; that repo also carries its own page chrome). */
+
+.ssg { --good: #c9f25d; --bad: #ff8a7a; --bg-deep: #1f1f1f; }
+.ssg button { font: inherit; font-stretch: inherit; color: inherit; }
+.ssg .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ssg .actions { justify-content: center; }
+
+/* Roadmap levels (hub) */
+.ssg .levels { display: grid; gap: 18px; max-width: 1080px; margin: 0 auto; }
+.ssg .level { border: 1px solid var(--line); background: var(--bg-raise); border-radius: var(--radius); padding: clamp(18px, 3vw, 28px); }
+.ssg .level-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 18px; }
+.ssg .level-num { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.ssg .level h2 { font-size: clamp(1.5rem, 1rem + 1.6vw, 2.2rem); margin-top: 6px; }
+.ssg .level-meta { color: var(--ink-2); font-weight: 600; }
+.ssg .level-meta .done { color: var(--accent); }
+.ssg .level.is-locked { background: transparent; }
+.ssg .level.is-locked h2, .ssg .level.is-locked .soon li { color: var(--muted); }
+.ssg .soon { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.ssg .soon li { border: 1px dashed var(--line-strong); border-radius: 999px; padding: 4px 12px; font-size: 0.9375rem; }
+.ssg .games { display: grid; gap: 14px; margin: 20px 0 0; padding: 0; list-style: none; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.ssg .game-card { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 18px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--bg); text-decoration: none; }
+.ssg .game-card:hover { border-color: var(--accent); color: inherit; }
+.ssg .game-card h3 { margin: 0; font-size: 1.35rem; line-height: 1.1; }
+.ssg .game-card p { margin: 0; color: var(--ink-2); font-size: 0.98rem; }
+.ssg .game-card .gc-foot { margin-top: auto; display: flex; justify-content: space-between; gap: 10px; font-size: 0.875rem; font-weight: 600; color: var(--muted); }
+.ssg .game-card .gc-foot .passed { color: var(--accent); }
+.ssg .badge-slot { text-align: center; }
+
+/* Game stage */
+.ssg .stage { border: 1px solid var(--line-strong); background: var(--bg-raise); border-radius: var(--radius); padding: clamp(18px, 4vw, 36px); max-width: 860px; margin: 0 auto; }
+.ssg .hud { display: flex; justify-content: space-between; gap: 12px; font-weight: 600; color: var(--ink-2); font-size: 0.9375rem; }
+.ssg .meter { height: 4px; background: var(--line); margin: 10px 0 24px; border-radius: 4px; overflow: hidden; }
+.ssg .meter i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.3s ease; }
+.ssg .prompt { margin: 0; text-align: center; color: var(--muted); font-weight: 600; }
+.ssg .big-card { margin: 14px auto 0; max-width: 560px; padding: clamp(22px, 5vw, 38px) 18px; border: 1px solid var(--line-strong); background: var(--bg); text-align: center; font-size: clamp(1.6rem, 5vw, 2.4rem); font-weight: 800; font-stretch: var(--display-stretch); line-height: 1.1; overflow-wrap: anywhere; }
+.ssg .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; }
+.ssg .choice { min-height: 64px; padding: 10px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--bg); cursor: pointer; font-weight: 700; font-size: 1.05rem; line-height: 1.15; }
+.ssg .choice small { display: block; font-weight: 400; font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+.ssg .choice:hover:not([disabled]) { border-color: var(--accent); }
+.ssg .choice[disabled] { cursor: default; }
+.ssg .choice.is-right { border-color: var(--good); background: rgba(201, 242, 93, 0.12); }
+.ssg .choice.is-wrong { border-color: var(--bad); background: rgba(255, 138, 122, 0.1); }
+
+.ssg .feedback { margin-top: 22px; padding: 18px; border: 1px solid var(--line); background: var(--bg); }
+.ssg .feedback[hidden] { display: none; }
+.ssg .feedback p { margin: 0; }
+.ssg .feedback .verdict { font-weight: 800; font-size: 1.2rem; }
+.ssg .feedback .verdict.ok { color: var(--good); }
+.ssg .feedback .verdict.no { color: var(--bad); }
+.ssg .feedback p + p, .ssg .feedback .verdict + p { margin-top: 8px; color: var(--ink-2); }
+.ssg .feedback .src { font-size: 0.92rem; color: var(--muted); }
+.ssg .feedback .actions { margin-top: 16px; justify-content: flex-end; }
+.ssg .feedback ul { margin: 10px 0 0; padding-left: 1.2em; color: var(--ink-2); }
+.ssg .feedback li + li { margin-top: 4px; }
+.ssg .feedback li strong { color: var(--ink); }
+
+.ssg .idtag { display: inline-block; padding: 0 6px; border: 1px solid var(--line-strong); border-radius: 3px; font-size: 0.88em; font-weight: 600; color: var(--ink); white-space: nowrap; }
+
+/* Glossary match */
+.ssg .match { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; margin-top: 18px; }
+.ssg .match-col { display: grid; gap: 10px; align-content: start; }
+.ssg .tile { width: 100%; text-align: left; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--bg); cursor: pointer; line-height: 1.35; }
+.ssg .tile.term { font-weight: 700; font-size: 1.08rem; }
+.ssg .tile.def { font-size: 0.98rem; color: var(--ink-2); }
+.ssg .tile:hover:not([disabled]) { border-color: var(--accent); }
+.ssg .tile.is-picked { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.ssg .tile.is-matched { border-color: var(--good); background: rgba(201, 242, 93, 0.1); color: var(--ink); cursor: default; }
+.ssg .tile.is-wrong { border-color: var(--bad); animation: ssg-shake 0.3s; }
+.ssg .tile .pair-no { float: right; margin-left: 8px; color: var(--accent); font-weight: 800; }
+@keyframes ssg-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+/* Triple builder */
+.ssg .sentence { margin: 10px auto 0; max-width: 620px; text-align: center; font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 800; font-stretch: var(--display-stretch); line-height: 1.2; }
+.ssg .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 24px; }
+.ssg .slot { min-height: 86px; padding: 10px; border: 1px dashed var(--line-strong); border-radius: var(--radius); background: var(--bg); cursor: pointer; text-align: center; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.ssg .slot .slot-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.ssg .slot .slot-val { font-weight: 800; font-size: 1.08rem; line-height: 1.15; min-height: 1.2em; }
+.ssg .slot.is-filled { border-style: solid; }
+.ssg .slot.is-right { border: 1px solid var(--good); }
+.ssg .slot.is-wrong { border: 1px solid var(--bad); }
+.ssg .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; min-height: 48px; }
+.ssg .chip { min-height: 44px; padding: 8px 16px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--bg); cursor: pointer; font-weight: 600; }
+.ssg .chip:hover { border-color: var(--accent); }
+.ssg .chip.is-used { visibility: hidden; }
+.ssg .mini-graph { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-weight: 800; }
+.ssg .mini-graph .mg-node { padding: 4px 12px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--bg-raise); }
+.ssg .mini-graph .mg-node.center { border-color: var(--accent); }
+.ssg .mini-graph .mg-edge { color: var(--accent); font-weight: 600; }
+
+/* Results */
+.ssg .results { text-align: center; }
+.ssg .results p { color: var(--ink-2); max-width: 520px; margin: 8px auto 0; }
+.ssg .results .prompt { color: var(--muted); }
+.ssg .results .score { font-size: clamp(3rem, 10vw, 5rem); font-weight: 800; font-stretch: var(--display-stretch); line-height: 1; margin: 10px auto; color: var(--ink); }
+.ssg .results .score.pass { color: var(--accent); }
+.ssg .badge-card { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 24px; padding: 20px 24px; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--bg); }
+.ssg .badge-card svg { width: 132px; height: 132px; }
+.ssg .badge-card strong { font-size: 1.3rem; }
+.ssg .badge-card span { color: var(--ink-2); font-size: 0.95rem; }
+
+.ssg noscript p { text-align: center; color: var(--ink-2); }
+
+@media (max-width: 640px) {
+  .ssg .choices, .ssg .match, .ssg .slots { grid-template-columns: 1fr; }
+  .ssg .choice { min-height: 52px; }
+  .ssg .slot { min-height: 62px; }
+  .ssg .feedback .actions { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ssg * { animation: none !important; transition: none !important; }
+}

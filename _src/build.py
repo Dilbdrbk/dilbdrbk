@@ -53,6 +53,7 @@ NAV = [
     ("/blog/", "Blog"),
     ("/tools/", "Tools"),
     ("/checklists/", "Checklists"),
+    ("/games/", "Games"),
 ]
 
 # The header menu: three dropdown groups, then direct links. The footer keeps the flat NAV list.
@@ -60,7 +61,7 @@ NAV_MENU = [
     ("About", [("/about/", "About Me"), ("/expertise/", "Expertise"), ("/industries/", "Industries"),
                ("/resume/", "Resume"), ("/profiles/", "Profiles"), ("/editorial-policy/", "Editorial Policy")]),
     ("Resources", [("/blog/", "Blog"), ("/videos/", "Videos"), ("/how-search-works/", "How Search Works"),
-                   ("/checklists/", "Checklists"), ("/tools/", "Tools")]),
+                   ("/checklists/", "Checklists"), ("/tools/", "Tools"), ("/games/", "Games")]),
     ("/case-studies/", "Case Studies"),
     ("/contact/", "Contact"),
 ]
@@ -74,7 +75,7 @@ CHAT_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><pat
 # `updated` feeds sitemap lastmod; bump it when a page's content changes.
 # The header, footer and Person schema sit on every page. Bump this when they change so the
 # sitemap lastmod stays accurate for pages whose own content did not change.
-LAYOUT_UPDATED = "2026-11-23"
+LAYOUT_UPDATED = "2026-12-14"
 
 PAGES = [
     dict(path="/", body="home.html", crumb="Home", updated="2026-12-12", kind="home",
@@ -141,10 +142,26 @@ PAGES = [
          og_image_alt="One-Minute SEO Fixes episode 12: how a machine reads your page, in five NLP steps.",
          title="SEO Videos: One-Minute SEO Fixes | Dil Bahadur B.K.",
          description="One-Minute SEO Fixes is a short video series: each episode shows one SEO, entity or AI search fix in under a minute, with the source it comes from."),
+    # Semantic SEO Games: the same scripts as the standalone repo Dilbdrbk/semantic-seo-games.
+    dict(path="/games/", body="games.html", crumb="Games", updated="2026-12-14", kind="page", css=["/assets/css/games.css"],
+         title="Semantic SEO Games: Beginner to Pro | Dil Bahadur B.K.",
+         description="Free semantic SEO games teach entities, attributes, triples and search intent one level at a time, with a source behind every answer. No sign-up needed."),
+    dict(path="/games/entity-or-keyword/", body="game-entity-or-keyword.html", crumb="Entity or Keyword?", updated="2026-12-14", kind="page",
+         trail=[("Games", "/games/")], css=["/assets/css/games.css"],
+         title="Entity or Keyword? Semantic SEO Game | Dil Bahadur B.K.",
+         description="Sort 12 cards into entities, attributes and search phrases in this free semantic SEO game, with a Wikidata ID behind every answer."),
+    dict(path="/games/glossary-match/", body="game-glossary-match.html", crumb="Glossary Match", updated="2026-12-14", kind="page",
+         trail=[("Games", "/games/")], css=["/assets/css/games.css"],
+         title="Glossary Match: Semantic SEO Terms | Dil Bahadur B.K.",
+         description="Match 12 semantic SEO terms, such as entity, triple, Knowledge Graph and sameAs, to their meanings in a free game with a source for each definition."),
+    dict(path="/games/triple-builder/", body="game-triple-builder.html", crumb="Triple Builder", updated="2026-12-14", kind="page",
+         trail=[("Games", "/games/")], css=["/assets/css/games.css"],
+         title="Triple Builder: Knowledge Graph Game | Dil Bahadur B.K.",
+         description="Turn plain sentences into subject, predicate and object triples, the way a knowledge graph stores facts, in a free game sourced from Wikidata."),
     dict(path="/editorial-policy/", body="editorial-policy.html", crumb="Editorial Policy", updated="2026-10-29", kind="page",
          title="Editorial Policy: How SEO Guides Are Checked | Dil Bahadur B.K.",
          description="How Dil Bahadur B.K. researches, fact-checks and updates every SEO guide: a six-tier source hierarchy, claim-by-claim checks, AI use and corrections."),
-    dict(path="/privacy-policy/", body="privacy-policy.html", crumb="Privacy Policy", updated="2026-11-23", kind="page",
+    dict(path="/privacy-policy/", body="privacy-policy.html", crumb="Privacy Policy", updated="2026-12-14", kind="page",
          title="Privacy Policy: No Cookies, No Tracking | Dil Bahadur B.K.",
          description="The privacy policy of dilbdrbk.com.np: no cookies, no analytics and no stored form data, plus what Cloudflare, GitHub Pages and Google Fonts process."),
 ]
@@ -315,6 +332,7 @@ def json_ld(data: dict) -> str:
 
 def head(page: dict, schema: list[dict], noindex: bool = False) -> str:
     url = absolute(page["path"])
+    extra_css = "".join(f'\n<link rel="stylesheet" href="{asset(c)}">' for c in page.get("css", []))
     og_type = {"home": "profile", "profile": "profile", "post": "article", "guide": "article"}.get(page["kind"], "website")
     robots = "noindex, follow" if noindex else "index, follow, max-image-preview:large, max-snippet:-1"
     canonical = "" if page["path"] == "/404" else f'\n<link rel="canonical" href="{url}">'
@@ -373,7 +391,7 @@ def head(page: dict, schema: list[dict], noindex: bool = False) -> str:
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&display=swap">
-<link rel="stylesheet" href="{asset("/assets/css/site.css")}">
+<link rel="stylesheet" href="{asset("/assets/css/site.css")}">{extra_css}
 <script>document.documentElement.classList.add('js')</script>
 {ld_scripts(schema)}
 </head>"""
@@ -1368,6 +1386,11 @@ def build() -> None:
         "videoSlider": video_slider_html(),
         "homeVideos": video_slider_html(home=True),
         "videoCount": str(len(VIDEOS)),
+        "gamesEngineJs": asset("/assets/js/games/engine.js"),
+        "gamesDataJs": asset("/assets/js/games/data-level1.js"),
+        "gameEntityOrKeywordJs": asset("/assets/js/games/entity-or-keyword.js"),
+        "gameGlossaryMatchJs": asset("/assets/js/games/glossary-match.js"),
+        "gameTripleBuilderJs": asset("/assets/js/games/triple-builder.js"),
         "email": SITE["email"],
         "phone": SITE["phone"],
         "phoneHref": SITE["phoneHref"],
