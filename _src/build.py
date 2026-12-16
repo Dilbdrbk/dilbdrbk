@@ -78,7 +78,7 @@ CHAT_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><pat
 LAYOUT_UPDATED = "2026-12-14"
 
 PAGES = [
-    dict(path="/", body="home.html", crumb="Home", updated="2026-12-12", kind="home",
+    dict(path="/", body="home.html", crumb="Home", updated="2026-12-17", kind="home",
          title="Semantic SEO Specialist in Nepal | Dil Bahadur B.K.",
          description="Dil Bahadur B.K., a semantic SEO specialist in Nepal, earns Google rankings, AI Overview mentions and LLM citations through entity maps and technical SEO."),
     dict(path="/about/", body="about.html", crumb="About", updated="2026-12-03", kind="profile",
@@ -137,7 +137,7 @@ PAGES = [
          og_image_alt="Case study: a diesel turbocharger collection page moved from around position 20 to #1 on US Google, with AI Overview citations.",
          title="Collection Page SEO Case Study | Dil Bahadur B.K.",
          description="A diesel parts store's turbocharger page went from position 20 to #1 on US Google, with AI Overview citations, after an intro rewritten as triples."),
-    dict(path="/videos/", body="videos.html", crumb="Videos", updated="2026-12-12", kind="page", videos=True,
+    dict(path="/videos/", body="videos.html", crumb="Videos", updated="2026-12-17", kind="page", videos=True,
          og_image="/assets/img/videos/one-minute-seo-fixes-12-how-a-machine-reads-your-page.jpg",
          og_image_alt="One-Minute SEO Fixes episode 12: how a machine reads your page, in five NLP steps.",
          title="SEO Videos: One-Minute SEO Fixes | Dil Bahadur B.K.",
@@ -849,6 +849,49 @@ CHECKLISTS = [
 
 # One-Minute SEO Fixes videos, newest first. Files are self-hosted, so no third-party player or tracking loads.
 VIDEOS = [
+    dict(slug='one-minute-seo-fixes-24-hidden-photo-details', ep="24", date='2026-12-16', seconds=57, theme='Product images',
+         title='Your Product Photo Could Show Where You Live',
+         description='Google says shoppers may be able to download the original image file, hidden details included. The strip or keep check removes location and camera data, and keeps the creator, copyright and AI label.',
+         source=('Google Merchant Center Help, Image link', 'https://support.google.com/merchants/answer/6324350'),
+         transcript="Your product photo could tell shoppers where you live. Google says shoppers may be able to download the original image file, hidden details included. That covers photos in your product feed, and photos Google crawled from your website. New ones, and old ones. Those details can show the camera, the creator, the copyright, or an AI label. If your camera saved the location, that can be in the file too. If you shoot at home, that is your home. But do not wipe everything. Here is our strip or keep check. One. Location and camera. Strip them before you upload. Two. Creator and copyright. Keep them. Google recommends it. Three. The AI label. Never remove it. Google requires it on AI-generated product images. Already online? Swap in a clean file. The strip or keep check is ours, and so is the home example. Everything else comes straight from Google's own pages."),
+    dict(slug='one-minute-seo-fixes-23-product-image-size-deadline', ep="23", date='2026-12-15', seconds=55, theme='Merchant Center',
+         title='Are Your Product Photos Too Small for Google?',
+         description='From 31 January 2027, every product image in Merchant Center needs at least 500 by 500 pixels, for ads and free listings. The fix order covers the warning list, the image link and a bigger original.',
+         source=('Google Merchant Center Help, How to fix: Image too small', 'https://support.google.com/merchants/answer/12159030'),
+         transcript="Your product photos may be too small for Google. The deadline is January 31st. From that day, every product image in Merchant Center must be at least 500 by 500 pixels. Today, the minimum is 100 by 100, or 250 for clothing. This is not only about ads. Free listings need it too. Google disapproves products when the image is too small. Here is our fix order. One. Get the list. In Merchant Center, open Needs attention, then View history. Look for the warning: image too small for upcoming enforcement. Two. Open the image link, not the photo on your computer. If it loads a thumbnail, link the full-size file. Three. Still too small? Get a bigger original. Google can upscale some images. If that lowers quality, your small image stays. The fix order is ours. Everything else comes straight from Google's own pages."),
+    dict(slug='one-minute-seo-fixes-22-programmatic-pages-source-test', ep="22", date='2026-12-14', seconds=50, theme='Programmatic SEO',
+         title='Programmatic Pages Are Not Spam. Empty Ones Are.',
+         description="Google's spam policy calls it scaled content abuse when many pages are made mainly to manipulate rankings. The source test hides everything a page pulled in and asks what is left for the reader.",
+         source=('Google Search Central, Spam policies: scaled content abuse', 'https://developers.google.com/search/docs/essentials/spam-policies#scaled-content'),
+         guide=('/blog/how-to-create-a-topical-map/', 'Guide to creating a topical map'),
+         transcript="Programmatic pages are not spam. Empty ones are. Picture a page for every city. Each one pulls three public data tables, plus an AI summary on top. Google's spam policy calls it scaled content abuse when many pages are made mainly to manipulate rankings, not to help users. No matter how they are made. Google's examples include stitching content from other pages, or using AI to make many pages, without adding value. Here is our source test. One. Hide everything you pulled in. What is left that the sources do not already show? Two. Did a person fact-check the AI text? Google says to review it before publishing. Three. Nothing left? Keep that page out of Search, as Google says. The source test is ours. Everything else comes straight from Google's own pages."),
+    dict(slug='one-minute-seo-fixes-20-ga4-ai-report', ep="20", date='2026-12-12', seconds=55, theme='Google Analytics',
+         title='Google Analytics Shows AI Clicks. Not What Came Next.',
+         description='The Generative AI report in Google Analytics shows impressions, clicks and click-through rate from AI Overviews and AI Mode, but not sessions, users or key events. Three rules keep the report from being misread.',
+         source=('Google Analytics Help, Generative AI report', 'https://support.google.com/analytics/answer/19061024'),
+         transcript="Google Analytics now shows your AI Overview clicks. But it cannot show what those visitors did next. Since December tenth, Google Analytics has a new Generative AI report. It shows impressions, clicks and click-through rate for each page, from AI Overviews, plus AI Mode. It only appears after you link Search Console. The data starts on May eighteenth, 2026. Here is the catch. Google says these numbers are shown separately. They are not combined with sessions, users or key events. Here are our three rules. One. Clicks are not sessions. Do not expect the two numbers to match. Two. Use it to pick pages. High impressions with a low click-through rate go first, as Google suggests. Three. Do not read it as revenue. This report cannot tell you which AI visitor bought something. The three rules are ours. Everything else comes straight from Google's own pages."),
+    dict(slug='one-minute-seo-fixes-19-old-pages-fake-dates', ep="19", date='2026-12-11', seconds=52, theme='Content updates',
+         title='Old Is Not the Problem. Fake Dates Are.',
+         description="Google's rater guidelines added a section on outdated content on 10 December 2026. Three questions decide whether an old post needs an update, a clear date or no change at all.",
+         source=('Google, Search Quality Evaluator Guidelines, section 9.4', 'https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf'),
+         guide=('/editorial-policy/', 'How my guides are written and checked'),
+         transcript="Refreshing every old post for Google? Old is not the problem. Fake dates are. On December tenth, Google's search quality rater guidelines got a new section on outdated content. Updating a page often does not make it high quality. A page never updated is not automatically low quality. Old pages can still rate high if it is clear they are not updated. Fake dates that make old content look new should rate low. Quality raters do not set rankings. Google says the guidelines may help you check your own content. Here are our three questions. One. Does it need current facts, like a contact page? Keep it updated. Two. Is it a dated story? Leave it, but show its date clearly. Three. Did the content really change? If not, do not touch the date. The three questions are ours. Everything else comes straight from Google's own pages."),
+    dict(slug='one-minute-seo-fixes-18-ai-clicks-already-in-your-total', ep="18", date='2026-12-10', seconds=55, theme='Search Console API',
+         title='Your AI Clicks Are Already in Your Total',
+         description='The Search Console API now returns clicks, impressions and click-through rate from AI features, and the default overall scope already includes them. Three checks stop a report from counting AI clicks twice.',
+         source=('Google Search Central Blog, Generative AI performance data in the Search Console API', 'https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms'),
+         transcript="Building an AI traffic report? Your AI clicks are already inside your Search Console total. Do not count them twice. On December ninth, Google added generative AI data to the Search Console API: clicks, impressions and click-through rate from AI Overviews plus AI Mode. No queries, and no position. But the default scope, overall, already includes those AI features. Run our three checks. Check one. Subtract, do not add. Overall minus AI gives you the other Search results. Check two. No rows means zero. With no AI impressions that period, Google returns no rows. Your connection is not broken. Check three. Do not compare with last year yet. The data starts May 18, 2026, so this holiday season has nothing to compare with. The three checks are ours. Everything else comes straight from Google's own pages."),
+    dict(slug='one-minute-seo-fixes-17-branded-label-change', ep="17", date='2026-12-09', seconds=50, theme='Search Console',
+         title='Branded Clicks Dropped? Check the Label First',
+         description='Google made its branded query classification more precise from 5 December 2026, so a branded filter may show fewer clicks and impressions. Three checks separate a label change from a real brand problem.',
+         source=('Search Console Help, Data anomalies in Search Console', 'https://support.google.com/webmasters/answer/6211453'),
+         transcript="Branded clicks dropped in Search Console? Google changed the label, not your traffic. Google says its branded query classification is now more precise. Starting December fifth, you may see fewer clicks and impressions when you filter to branded queries. Google says the change is internal to Search Console and does not affect Search. Run our three checks before you report a brand problem. Check one. Turn the filter off. If total clicks hold steady, the drop is only the label. Check two. Mark the date. Right-click the performance chart, add an annotation on December fifth, and write: branded label change. Check three. Mind the weekday. December fifth was a Saturday, so compare Saturdays with Saturdays, not with Fridays. The three checks are ours. Everything else comes straight from Google's own pages."),
+    dict(slug='one-minute-seo-fixes-15-redirect-blocked-by-robots', ep="15", date='2026-12-07', seconds=56, theme='Crawling',
+         title='Blocked by robots.txt? Check the Redirect',
+         description="Google's crawlers check robots.txt at every redirect hop, so a blocked destination makes the original URL count as blocked too. The three-step check follows the chain and fixes the right hop.",
+         source=('Google Search Central, Troubleshoot Google Search crawling errors', 'https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors'),
+         guide=('/seo-audit-checklist/', 'SEO audit checklist'),
+         transcript="Search Console says your page is blocked by robots.txt, but your robots.txt allows it? Check the redirect. Google just added this to its crawling errors guide. Its crawlers check robots.txt at every redirect hop. If the destination is blocked, your original URL counts as blocked too, and Search Console reports it that way. Google names two traps: a redirect to another domain with its own robots.txt, or a login page that appears after a few page views. Here is our three-step check. Step one. Follow the redirect chain, hop by hop. Step two. Open the robots.txt of every host in that chain, not just yours. Step three. Fix that hop: point the redirect elsewhere, or unblock the page if it is yours. Editing your own file does nothing when the block lives on another domain. The three-step check is ours. Everything else comes straight from Google's own docs."),
     dict(slug="one-minute-seo-fixes-14-discover-ai-slop", ep="14", date="2026-12-04", seconds=56, theme="Google Discover",
          title="Discover Now Filters AI Slop: A 3-Point Check",
          description="Google slides shown at Search Central Live Zurich on 4 December 2026 say Discover now uses Search signals that target AI slop. "
@@ -861,6 +904,11 @@ VIDEOS = [
                     "not just made at scale? Cut the pages nobody would miss. Two. Is the title honest? Google says no clickbait, and no misleading "
                     "titles or images. Three. Is the image big? Google recommends at least 1,200 pixels wide, with max image preview set to large. "
                     "The slides come via Search Engine Journal. The check is ours. Everything else comes straight from Google."),
+    dict(slug='one-minute-seo-fixes-13-favorites-button-checks', ep="13", date='2026-12-04', seconds=49, theme='Google favorites',
+         title="Before You Add Google's Favorites Button",
+         description='Google says a site that readers pick as a favorite is more likely to show for them in Top Stories, AI Mode and AI Overviews. Three checks confirm the site is eligible before the button goes live.',
+         source=('Google Search Central, Guide to favorites', 'https://developers.google.com/search/docs/appearance/favorites'),
+         transcript="Google just updated its Add to favorites button. Before you add it to your site, run three checks. The prize: when readers pick your site as a favorite, Google says your content is more likely to show in Top Stories, plus AI Mode and AI Overviews, with a Favorite badge. Check one. Search your domain in Google's favorites tool. If it does not show up, stop there. Check two. Only domains and subdomains are eligible. A subfolder, like slash blog, is not. Check three. Did you switch off Search generative AI features in Search Console? Then the badge cannot show in AI Mode or AI Overviews. Pass all three? Add two lines of code and pick a label: source or creator. The three checks are ours. Everything else comes straight from Google's own docs."),
     dict(slug="one-minute-seo-fixes-12-how-a-machine-reads-your-page", ep="12", date="2026-12-04", seconds=64, theme="Semantic SEO",
          title="How a Machine Reads Your Page: 5 NLP Steps for Writers",
          description="Five NLP steps, from words to intent, each with an everyday example and one check for your page: lexical, syntax, semantic, "
@@ -875,6 +923,11 @@ VIDEOS = [
                     "bought a phone. She loves it. Google's passage ranking reads page sections to judge relevance. Five. Pragmatic: intent. Can you open "
                     "the window? That is a request. Google's BERT reads how word combinations express meaning and intent. Google does not publish its "
                     "full pipeline, so treat this as a model. The checks are ours. The quotes are Google's."),
+    dict(slug='one-minute-seo-fixes-11-ai-answer-got-your-page-wrong', ep="11", date='2026-12-03', seconds=48, theme='AI Overviews',
+         title='AI Answer Got Your Page Wrong? Fix It in This Order',
+         description="Start with your own wording, then check who gets the credit, then use the Feedback link under the AI answer. Google's Removals tool is for urgent cases, because it hides the page from all of Google Search.",
+         source=('Google Search Central, Attribution and factuality in Search generative AI features', 'https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality'),
+         transcript="An AI answer says something wrong about your page? Fix it in this order. On December second, Google folded its AI features page into one guide that links to a fix-it table. Step one: read your own page. Wrong or unclear wording? Update it. Google picks it up on the next crawl, or you can request a recrawl. Step two: is another site credited for your words? If it is a syndication partner, ask them to block indexing. If it is a copier, you may file a DMCA request. Step three: the answer links the wrong source? Use the Feedback link under the AI answer. Urgent? Google offers the Removals tool, but it hides the page from all of Google Search for about six months, not only AI. The order is ours. Everything else comes straight from Google's own docs."),
     dict(slug="one-minute-seo-fixes-10-google-sandbox", ep="10", date="2026-12-02", seconds=59, theme="New sites",
          title="Is Your Client's Site in the Google Sandbox?",
          description="The Google sandbox is an SEO theory from 2004, and Google's John Mueller has said there is no sandbox. "
@@ -889,6 +942,12 @@ VIDEOS = [
                     "Performance report? Then it is just new. Keep publishing. Three. Any manual action? Open the Manual Actions report. So, what do you "
                     "tell your client? Not a sandbox. It is new, or broken, and now you can show which. The check is ours. Everything else comes "
                     "straight from Google."),
+    dict(slug='one-minute-seo-fixes-09-linked-is-not-visited', ep="09", date='2026-12-02', seconds=48, theme='AI reports',
+         title='Linked Is Not Visited: Read Your AI Overview Clicks',
+         description="Search Console's generative AI reports now show clicks and click-through rate. Impression share tells you whether AI answers link to you, and click-through rate tells you whether people visit.",
+         source=('Google Search Central Blog, Deeper insights into your Search generative AI performance', 'https://developers.google.com/search/blog/2026/12/search-generative-ai-insights'),
+         guide=('/blog/how-to-get-cited-by-chatgpt/', 'Guide to getting cited by ChatGPT and AI Overviews'),
+         transcript="Search Console now counts your clicks from AI Overviews. But being linked is not the same as being visited. On December first, Google added clicks and click-through rate to its generative AI reports, for Search and Discover. A new Insights card shows query groups, not single queries, because AI searches are too unique to list. It is rolling out gradually. Each group gets an impression share: the percent of AI answers with a link to you, shown as a range. Our check: share tells you if you are linked. Click-through rate tells you if you are visited. Lots of AI impressions but few clicks? Cited, not visited. Then use Google's tip: study your high click-through pages, and compare. The check is ours. Everything else comes straight from Google's own blog and guide."),
     dict(slug="one-minute-seo-fixes-08-ai-overviews-off-switch", ep="08", date="2026-12-01", seconds=58, theme="AI Overviews",
          title="The AI Overviews Off Switch: Two Switches, Two Jobs",
          description="Search Console's Search generative AI setting removes a site from AI Overviews and AI Mode, while Google-Extended in robots.txt "
@@ -932,7 +991,7 @@ VIDEOS = [
          description="Google does not show review stars for reviews a business controls about itself, even with schema or an embedded review widget. "
                      "Store stars come from Google store ratings in Merchant Center, and product reviews on product pages can still qualify.",
          source=("Google Search Central, Review snippet structured data", "https://developers.google.com/search/docs/appearance/structured-data/review-snippet"),
-         guide=("/serp-snippet-preview/", "SERP snippet preview tool"),
+         guide=("/tools/serp-snippet-preview/", "SERP snippet preview tool"),
          transcript="Added five-star review schema to your homepage? Google will not show those stars. Its review snippet rules say: when a business "
                     "controls the reviews about itself, pages with Local Business or Organization markup are not eligible for review stars. That "
                     "includes reviews shown through an embedded Google or Facebook review widget. So, our two-question check. Is the review about you, "
@@ -957,7 +1016,7 @@ VIDEOS = [
     dict(slug="one-minute-seo-fixes-03-google-ranking-hub", ep="03", date="2026-11-25", seconds=44, theme="Core updates",
          title="Google Will Warn You Before a Core Update",
          description="Google's Search ranking hub, published on 24 November 2026, says significant ranking updates get advance notice. "
-                     "Subscribe to the Search Status Dashboard feed, and send update feedback from Search Console with your queries and example URLs.",
+                     "Made on 25 November, before the December core update was released on 2 December. Subscribe to the Search Status Dashboard feed, and send update feedback from Search Console with your queries and example URLs.",
          source=("Google Search Central, Our principles for ranking results", "https://developers.google.com/search/docs/ranking/principles-for-ranking-results"),
          guide=("/blog/what-is-a-google-core-update/", "Guide to Google core updates"),
          transcript="Google says it will warn you before a core update. On November 24, Google published its Search ranking hub, and it says "
