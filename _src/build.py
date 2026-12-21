@@ -137,7 +137,7 @@ PAGES = [
          og_image_alt="Case study: a diesel turbocharger collection page moved from around position 20 to #1 on US Google, with AI Overview citations.",
          title="Collection Page SEO Case Study | Dil Bahadur B.K.",
          description="A diesel parts store's turbocharger page went from position 20 to #1 on US Google, with AI Overview citations, after an intro rewritten as triples."),
-    dict(path="/videos/", body="videos.html", crumb="Videos", updated="2026-12-17", kind="page", videos=True,
+    dict(path="/videos/", body="videos.html", crumb="Videos", updated="2026-12-21", kind="page", videos=True,
          og_image="/assets/img/videos/one-minute-seo-fixes-12-how-a-machine-reads-your-page.jpg",
          og_image_alt="One-Minute SEO Fixes episode 12: how a machine reads your page, in five NLP steps.",
          title="SEO Videos: One-Minute SEO Fixes | Dil Bahadur B.K.",
@@ -766,6 +766,22 @@ def post_block(name: str, args: list[str]) -> str:
             + (f'<a class="post-proof-link" href="{esc(href)}">{esc(link or "Read the case study")}</a>' if href else "")
             + "</aside>"
         )
+    if name == "video":
+        # One One-Minute SEO Fixes episode from VIDEOS, with an optional note line: [[video:25|note]].
+        v = next(v for v in VIDEOS if v["ep"] == args[0])
+        note = f'<p class="post-video-note">{mdpost.inline(args[1])}</p>' if len(args) > 1 and args[1] else ""
+        poster = asset(f'/assets/img/videos/{v["slug"]}.webp')
+        mp4 = asset(f'/assets/video/{v["slug"]}.mp4')
+        return (
+            f'<div class="post-video" data-ep="{v["ep"]}"><div class="post-video-frame">'
+            f'<video controls preload="none" playsinline width="1080" height="1920" poster="{poster}" '
+            f'aria-label="One-Minute SEO Fixes episode {v["ep"]}: {esc(v["title"])}"><source src="{mp4}" type="video/mp4"></video></div>'
+            f'<div class="post-video-text"><p class="video-meta"><span>One-Minute SEO Fixes</span><span>Episode {v["ep"]}</span>'
+            f'<span>{v["seconds"]} seconds</span></p>'
+            f'<p class="post-video-title">{esc(v["title"])}</p><p class="video-desc">{esc(v["description"])}</p>{note}'
+            f'<p class="video-source">Source: <a href="{esc(v["source"][1])}" rel="noopener" target="_blank">{esc(v["source"][0])}</a></p>'
+            f'<a class="arrow-link" href="/videos/#ep{v["ep"]}">Transcript and all episodes</a></div></div>'
+        )
     if name in ("tool", "chart"):
         return (BLOCKS / f"{name}-{args[0]}.html").read_text(encoding="utf-8").strip()
     raise ValueError(f"unknown block [[{name}]]")
@@ -849,6 +865,18 @@ CHECKLISTS = [
 
 # One-Minute SEO Fixes videos, newest first. Files are self-hosted, so no third-party player or tracking loads.
 VIDEOS = [
+    dict(slug='one-minute-seo-fixes-26-freshness-two-piles', ep="26", date='2026-12-18', seconds=52, theme='Core updates',
+         title='Which Pages Need Freshness Before January',
+         description="Google's January 2027 core update focuses on how its systems evaluate content, including freshness, for longer and more complex questions. The two-pile check splits pages whose answers change from pages whose answers stay the same.",
+         source=('Google Search Status Dashboard, January 2027 core update', 'https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp'),
+         guide=('/blog/january-2027-core-update/', 'January 2027 core update guide'),
+         transcript="Google just told you what its next core update looks at. The January core update focuses on how Google evaluates content, including freshness, especially for longer, more complex questions. Google already runs freshness systems. Search a movie that just came out, and you want new reviews, not old articles from when filming began. So which of your pages should you look at before January? Here is our two-pile check. Pile one. Long questions where the answer changes, like the cost of a new roof this year. Prices, rules, versions. Update the facts that changed. Pile two. Answers that do not change. Leave them alone. Google asks: are you adding or removing lots of content just to seem fresh? Its own answer: no, it will not help. The two piles are ours. Everything else comes straight from Google's own pages."),
+    dict(slug='one-minute-seo-fixes-25-core-update-holiday-trap', ep="25", date='2026-12-17', seconds=51, theme='Core updates',
+         title='The Core Update Holiday Trap',
+         description='Google released the December 2026 core update on 2 December and posted the date on 16 December. Made on 17 December, the day before Google marked the rollout complete on 18 December. The holiday-proof check waits a full week, reads position before clicks and compares last year.',
+         source=('Google Search Status Dashboard, December 2026 core update', 'https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X'),
+         guide=('/blog/december-2026-core-update/', 'December 2026 core update guide'),
+         transcript="A core update from Google ran for two weeks before its dashboard said so. On December sixteenth, the dashboard said the December update began on December second. It may take up to three weeks. To measure it, Google says compare a week after the update with a week before it. Here is the trap. The week before holds Thanksgiving, Black Friday and Cyber Monday. Go back further, and you hit the November update. So here is our holiday-proof check. One. Wait until the dashboard says complete. Then give it a full week. Two. Look at position before clicks. Google says dropping from two to four needs no drastic action. Four to twenty-nine needs a deeper look. Three. For clicks, look at last year. Did the same drop happen then? The trap is ours. The check is ours too. Everything else comes straight from Google's own pages."),
     dict(slug='one-minute-seo-fixes-24-hidden-photo-details', ep="24", date='2026-12-16', seconds=57, theme='Product images',
          title='Your Product Photo Could Show Where You Live',
          description='Google says shoppers may be able to download the original image file, hidden details included. The strip or keep check removes location and camera data, and keeps the creator, copyright and AI label.',
@@ -1091,7 +1119,12 @@ def video_slider_html(home: bool = False) -> str:
 HOME_VIDEOS = ["12", "08", "10", "05"]
 
 
-def video_nodes(page: dict) -> list[dict]:
+def video_node(v: dict, page_path: str) -> dict:
+    """The VideoObject for one episode on the page at `page_path`."""
+    return video_nodes({"path": page_path}, [v])[0]
+
+
+def video_nodes(page: dict, videos: list[dict] | None = None) -> list[dict]:
     """One VideoObject per episode, so search engines can index the self-hosted videos."""
     return [{
         "@type": "VideoObject",
@@ -1107,7 +1140,7 @@ def video_nodes(page: dict) -> list[dict]:
         "creator": person_ref(),
         "citation": v["source"][1],
         "isPartOf": {"@type": "CreativeWorkSeries", "name": "One-Minute SEO Fixes"},
-    } for v in VIDEOS]
+    } for v in (VIDEOS if videos is None else videos)]
 
 
 # Case studies, newest first. Clients stay anonymous: a broad entity, never a name, logo or link.
@@ -1411,6 +1444,9 @@ def post_node(post: dict) -> dict:
         node["citation"] = citations
     if post.get("linkedin"):
         node["isBasedOn"] = post["linkedin"]
+    eps = re.findall(r'class="post-video" data-ep="(\d+)"', post["body_html"])
+    if eps:
+        node["video"] = [video_node(v, post["path"]) for ep in eps for v in VIDEOS if v["ep"] == ep]
     return node
 
 

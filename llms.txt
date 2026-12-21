@@ -30,6 +30,9 @@
 
 ## Blog posts
 
+- [December 2026 Core Update: Dates, Focus and How to Check Your Site](https://dilbdrbk.com.np/blog/december-2026-core-update/): The December 2026 core update ran from 2 to 18 December 2026, improved how Google ranks relevant content and longer questions, and personalized results.
+- [January 2027 Core Update: What Google Confirmed About Freshness](https://dilbdrbk.com.np/blog/january-2027-core-update/): The January 2027 core update changes how Google evaluates content, including freshness, for longer questions. Google preannounced it on 16 December 2026.
+- [Search Console AI Performance Report: Clicks, CTR and AI Query Groups](https://dilbdrbk.com.np/blog/search-console-ai-performance-report/): Search Console's AI performance report shows clicks, impressions and CTR from AI Overviews and AI Mode, plus AI query groups with impression share ranges.
 - [What Is Semantic SEO? Meaning, Examples and How to Do It](https://dilbdrbk.com.np/blog/what-is-semantic-seo/): Semantic SEO optimizes a website for meaning: its entities, the facts it states and the questions it answers. See the 7 steps and a #1 ranking example.
 - [What Is a Google Core Update and How Do You Recover From One?](https://dilbdrbk.com.np/blog/what-is-a-google-core-update/): A Google core update is a broad change to Google's ranking systems that reassesses every site, shifts rankings and rewards helpful content.
 - [What Is the Google Knowledge Graph and How Does It Affect SEO?](https://dilbdrbk.com.np/blog/what-is-the-google-knowledge-graph/): Google's Knowledge Graph is a database of entity facts that feeds knowledge panels and entity matching, shaping SEO without being a listed ranking system.

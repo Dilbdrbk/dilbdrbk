@@ -772,10 +772,41 @@ def blog_images():
     save_scaled(card, "semantic-seo-steps.webp", (1200, 675), "WEBP", quality=84, method=6)
 
 
+def google_update_covers():
+    """Covers for the dated Google update posts."""
+    cover, d = feature_canvas(1200, 630, 640, ("December 2026", "core update"),
+                              "Released 2 December, complete 18 December. Google's full-week check starts 25 December.",
+                              label="GOOGLE UPDATES GUIDE")
+    steps_list(d, 712, 130, ["2 Dec: update released", "8 to 9 Dec: spam update", "16 Dec: release date posted",
+                             "18 Dec: rollout complete", "25 Dec: first fair check", "Jan 2027: next core update"], step=74)
+    save_scaled(cover, "december-2026-core-update.jpg", (1200, 630), "JPEG", quality=88, optimize=True, progressive=True)
+    save_scaled(cover, "december-2026-core-update.webp", (1600, 840), "WEBP", quality=82, method=6)
+    save_scaled(cover, "december-2026-core-update-thumb.webp", (640, 336), "WEBP", quality=80, method=6)
+
+    cover, d = feature_canvas(1200, 630, 640, ("January 2027", "core update"),
+                              "Google named freshness and longer, more complex questions. Update facts that changed, keep correct answers.",
+                              label="GOOGLE UPDATES GUIDE")
+    steps_list(d, 712, 130, ["16 Dec: update preannounced", "Jan 2027: release scheduled", "Focus: freshness",
+                             "Focus: longer questions", "Pile 1: answers that change", "Pile 2: answers that stay"], step=74)
+    save_scaled(cover, "january-2027-core-update.jpg", (1200, 630), "JPEG", quality=88, optimize=True, progressive=True)
+    save_scaled(cover, "january-2027-core-update.webp", (1600, 840), "WEBP", quality=82, method=6)
+    save_scaled(cover, "january-2027-core-update-thumb.webp", (640, 336), "WEBP", quality=80, method=6)
+
+    cover, d = feature_canvas(1200, 630, 640, ("Search Console", "AI report"),
+                              "Clicks, impressions and CTR from AI Overviews and AI Mode, plus AI query groups.",
+                              label="GOOGLE UPDATES GUIDE")
+    steps_list(d, 712, 130, ["AI clicks and CTR added", "AI query groups", "Impression share ranges",
+                             "YouTube, Instagram, TikTok, X", "Property groups", "Already inside Web search"], step=74)
+    save_scaled(cover, "search-console-ai-performance-report.jpg", (1200, 630), "JPEG", quality=88, optimize=True, progressive=True)
+    save_scaled(cover, "search-console-ai-performance-report.webp", (1600, 840), "WEBP", quality=82, method=6)
+    save_scaled(cover, "search-console-ai-performance-report-thumb.webp", (640, 336), "WEBP", quality=80, method=6)
+
+
 if __name__ == "__main__":
     IMG.mkdir(parents=True, exist_ok=True)
     if "--blog" in sys.argv:
         blog_images()
+        google_update_covers()
         sys.exit()
     face = portrait()
     print("header logo", header_logo())
