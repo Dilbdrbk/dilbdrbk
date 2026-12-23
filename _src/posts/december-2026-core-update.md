@@ -1,6 +1,6 @@
 <!--
 {
-  "date": "2026-12-21",
+  "date": "2026-12-23",
   "image": "december-2026-core-update",
   "imageAlt": "December 2026 core update: a timeline from the 2 December release to the 18 December completion, with the first fair check date on 25 December.",
   "seoTitle": "December 2026 Core Update: Dates, Focus and Checks",

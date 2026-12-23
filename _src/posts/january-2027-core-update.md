@@ -1,6 +1,6 @@
 <!--
 {
-  "date": "2026-12-21",
+  "date": "2026-12-23",
   "image": "january-2027-core-update",
   "imageAlt": "January 2027 core update: Google's preannouncement names freshness and longer, more complex questions, with a two-pile check for pages to update and pages to leave alone.",
   "seoTitle": "January 2027 Core Update: What Google Said About Freshness",
@@ -68,7 +68,7 @@ The January 2027 core update rolls out in January 2027, and Google has not publi
 
 The December 2026 core update showed why the dashboard date matters. Google released that update on 2 December 2026 but posted the release date on 16 December, so the dashboard entry, not the first ranking movement, is the reliable start date.
 
-| Date | Event | Status on 21 December 2026 |
+| Date | Event | Status on 23 December 2026 |
 | --- | --- | --- |
 | 16 December 2026 | January 2027 core update preannounced | Confirmed |
 | 18 December 2026 | December 2026 core update completed | Confirmed |

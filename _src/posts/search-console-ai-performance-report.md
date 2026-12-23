@@ -1,6 +1,6 @@
 <!--
 {
-  "date": "2026-12-21",
+  "date": "2026-12-23",
   "image": "search-console-ai-performance-report",
   "imageAlt": "Search Console AI performance report: clicks, impressions and CTR from AI Overviews and AI Mode, with AI query groups and an impression share range.",
   "seoTitle": "Search Console AI Report: Clicks, CTR and Query Groups",

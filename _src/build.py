@@ -137,7 +137,7 @@ PAGES = [
          og_image_alt="Case study: a diesel turbocharger collection page moved from around position 20 to #1 on US Google, with AI Overview citations.",
          title="Collection Page SEO Case Study | Dil Bahadur B.K.",
          description="A diesel parts store's turbocharger page went from position 20 to #1 on US Google, with AI Overview citations, after an intro rewritten as triples."),
-    dict(path="/videos/", body="videos.html", crumb="Videos", updated="2026-12-21", kind="page", videos=True,
+    dict(path="/videos/", body="videos.html", crumb="Videos", updated="2026-12-23", kind="page", videos=True,
          og_image="/assets/img/videos/one-minute-seo-fixes-12-how-a-machine-reads-your-page.jpg",
          og_image_alt="One-Minute SEO Fixes episode 12: how a machine reads your page, in five NLP steps.",
          title="SEO Videos: One-Minute SEO Fixes | Dil Bahadur B.K.",
