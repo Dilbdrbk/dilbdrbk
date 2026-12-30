@@ -78,7 +78,7 @@ CHAT_ICON = ('<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><pat
 LAYOUT_UPDATED = "2026-12-14"
 
 PAGES = [
-    dict(path="/", body="home.html", crumb="Home", updated="2026-12-17", kind="home",
+    dict(path="/", body="home.html", crumb="Home", updated="2026-12-30", kind="home",
          title="Semantic SEO Specialist in Nepal | Dil Bahadur B.K.",
          description="Dil Bahadur B.K., a semantic SEO specialist in Nepal, earns Google rankings, AI Overview mentions and LLM citations through entity maps and technical SEO."),
     dict(path="/about/", body="about.html", crumb="About", updated="2026-12-03", kind="profile",
