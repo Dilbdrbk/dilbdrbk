@@ -34,6 +34,7 @@ BLOCKS = SRC / "blocks"
 BLOG_IMG = "/assets/img/blog"
 SITE = json.loads((SRC / "site.json").read_text(encoding="utf-8"))
 FAQ = json.loads((SRC / "faq.json").read_text(encoding="utf-8"))
+SEO_EXPERT_FAQ = json.loads((SRC / "faq-seo-expert.json").read_text(encoding="utf-8"))
 GLOSSARY = json.loads((SRC / "glossary.json").read_text(encoding="utf-8"))
 RESUME = json.loads((SRC / "resume.json").read_text(encoding="utf-8"))
 RESUME_PDF = "/assets/dil-bahadur-bk-resume.pdf"  # made by _src/make_resume_pdf.py
@@ -58,6 +59,7 @@ NAV = [
 
 # The header menu: three dropdown groups, then direct links. The footer keeps the flat NAV list.
 NAV_MENU = [
+    ("/seo-expert-in-nepal/", "SEO Expert"),
     ("About", [("/about/", "About Me"), ("/expertise/", "Expertise"), ("/industries/", "Industries"),
                ("/resume/", "Resume"), ("/profiles/", "Profiles"), ("/editorial-policy/", "Editorial Policy")]),
     ("Resources", [("/blog/", "Blog"), ("/videos/", "Videos"), ("/how-search-works/", "How Search Works"),
@@ -81,6 +83,10 @@ PAGES = [
     dict(path="/", body="home.html", crumb="Home", updated="2026-12-17", kind="home",
          title="Semantic SEO Specialist in Nepal | Dil Bahadur B.K.",
          description="Dil Bahadur B.K., a semantic SEO specialist in Nepal, earns Google rankings, AI Overview mentions and LLM citations through entity maps and technical SEO."),
+    dict(path="/seo-expert-in-nepal/", body="seo-expert-in-nepal.html", crumb="SEO Expert in Nepal", updated="2026-12-31", kind="page",
+         css=["/assets/css/seo-expert.css"], service="SEO expert services in Nepal",
+         title="SEO Expert in Nepal: Services and Cost | Dil Bahadur B.K.",
+         description="Dil Bahadur B.K. is an SEO expert in Nepal who earns Google rankings and AI citations. See client results, a 6-step hiring guide and SEO prices in NPR."),
     dict(path="/about/", body="about.html", crumb="About", updated="2026-12-03", kind="profile",
          title="About Dil Bahadur B.K. | From Link Building to Semantic SEO",
          description="Dil Bahadur B.K. started in link building in December 2023 and moved into entity-based SEO, topical authority and AI search. Read the full story."),
@@ -683,10 +689,10 @@ def resume_tokens() -> dict:
     }
 
 
-def faq_html() -> str:
+def faq_html(items: list[dict] = FAQ) -> str:
     return "\n".join(
         f'<details class="faq-item"><summary><span>{esc(q["q"])}</span></summary><p>{esc(q["a"])}</p></details>'
-        for q in FAQ
+        for q in items
     )
 
 
@@ -1467,6 +1473,7 @@ def build() -> None:
     posts = load_posts()
     tokens = {
         "faq": faq_html(),
+        "seoExpertFaq": faq_html(SEO_EXPERT_FAQ),
         "glossary": glossary_html(),
         "profiles": profiles_html(True),
         "profileTiles": profiles_html(False),
@@ -1505,6 +1512,17 @@ def build() -> None:
             graph = [website_node(), webpage_node(page)]
         else:
             graph = [breadcrumb_node(page, page.get("trail", []) + [(page["crumb"], page["path"])])]
+        if page.get("service"):
+            graph.append({
+                "@type": "Service",
+                "@id": absolute(page["path"]) + "#service",
+                "name": page["service"],
+                "serviceType": "Search engine optimization",
+                "url": absolute(page["path"]),
+                "description": page["description"],
+                "provider": person_ref(),
+                "areaServed": SITE["areaServed"],
+            })
         if page.get("videos"):
             graph = (graph or []) + video_nodes(page)
         current = page["trail"][0][1] if page.get("trail") else page["path"]
