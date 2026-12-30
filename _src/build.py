@@ -79,8 +79,8 @@ LAYOUT_UPDATED = "2026-12-14"
 
 PAGES = [
     dict(path="/", body="home.html", crumb="Home", updated="2026-12-30", kind="home",
-         title="Semantic SEO Specialist in Nepal | Dil Bahadur B.K.",
-         description="Dil Bahadur B.K., a semantic SEO specialist in Nepal, earns Google rankings, AI Overview mentions and LLM citations through entity maps and technical SEO."),
+         title="SEO Expert in Nepal: Semantic SEO Specialist Dil Bahadur B.K.",
+         description="Dil Bahadur B.K. is an SEO expert in Nepal who earns Google rankings and AI citations. See client results, a 6-step hiring guide and SEO prices in NPR."),
     dict(path="/about/", body="about.html", crumb="About", updated="2026-12-03", kind="profile",
          title="About Dil Bahadur B.K. | From Link Building to Semantic SEO",
          description="Dil Bahadur B.K. started in link building in December 2023 and moved into entity-based SEO, topical authority and AI search. Read the full story."),
