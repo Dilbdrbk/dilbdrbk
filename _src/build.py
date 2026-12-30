@@ -58,6 +58,7 @@ NAV = [
 
 # The header menu: three dropdown groups, then direct links. The footer keeps the flat NAV list.
 NAV_MENU = [
+    ("/", "SEO Expert"),
     ("About", [("/about/", "About Me"), ("/expertise/", "Expertise"), ("/industries/", "Industries"),
                ("/resume/", "Resume"), ("/profiles/", "Profiles"), ("/editorial-policy/", "Editorial Policy")]),
     ("Resources", [("/blog/", "Blog"), ("/videos/", "Videos"), ("/how-search-works/", "How Search Works"),
