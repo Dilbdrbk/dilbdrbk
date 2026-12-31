@@ -46,6 +46,7 @@ OG_IMAGE = "/assets/img/og-dil-bahadur-bk.jpg"
 KEYWORDS = "Dil Bahadur B.K., Semantic SEO Specialist, SEO Specialist, Semantic SEO, Entity SEO, Topical Authority, Technical SEO, Local SEO, Nepal"
 
 NAV = [
+    ("/seo-expert-in-nepal/", "SEO Expert"),
     ("/expertise/", "Expertise"),
     ("/how-search-works/", "How Search Works"),
     ("/resume/", "Resume"),
