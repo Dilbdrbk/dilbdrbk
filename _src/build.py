@@ -85,7 +85,7 @@ PAGES = [
          title="Semantic SEO Specialist in Nepal | Dil Bahadur B.K.",
          description="Dil Bahadur B.K., a semantic SEO specialist in Nepal, earns Google rankings, AI Overview mentions and LLM citations through entity maps and technical SEO."),
     dict(path="/seo-expert-in-nepal/", body="seo-expert-in-nepal.html", crumb="SEO Expert in Nepal", updated="2027-01-01", kind="page",
-         css=["/assets/css/seo-expert.css"], service="SEO expert services in Nepal",
+         css=["/assets/css/seo-expert.css"], service="SEO Expert in Nepal", published="2026-12-31",
          title="SEO Expert in Nepal: Services and Cost | Dil Bahadur B.K.",
          description="Dil Bahadur B.K. is an SEO expert in Nepal who earns Google rankings and AI citations. See client results, a 6-step hiring guide and SEO prices in NPR."),
     dict(path="/about/", body="about.html", crumb="About", updated="2027-01-01", kind="profile",
@@ -312,6 +312,65 @@ def service_node(home_body: str) -> dict:
             for href, name in offers
         ],
     }
+
+
+def wiki_thing(name: str, article: str, qid: str) -> dict:
+    """A schema Thing tied to its Wikipedia article and Wikidata item (both checked by hand)."""
+    return {"@type": "Thing", "name": name,
+            "sameAs": [f"https://en.wikipedia.org/wiki/{article}", f"https://www.wikidata.org/wiki/{qid}"]}
+
+
+# Checked against Wikipedia and Wikidata on 1 January 2027. Each topic appears in the page text.
+SERVICE_PAGE_ABOUT = [
+    ("Search engine optimization", "Search_engine_optimization", "Q180711"),
+    ("Nepal", "Nepal", "Q837"),
+]
+SERVICE_PAGE_MENTIONS = [
+    ("Google Search", "Google_Search", "Q9366"),
+    ("Google Search Console", "Google_Search_Console", "Q328216"),
+    ("AI Overviews", "AI_Overviews", "Q131861047"),
+    ("Generative engine optimization", "Generative_engine_optimization", "Q134083964"),
+    ("Semantic search", "Semantic_search", "Q1891170"),
+    ("Local SEO", "Local_search_engine_optimisation", "Q30324357"),
+    ("Keyword research", "Keyword_research", "Q6398555"),
+    ("Link building", "Link_building", "Q1569371"),
+]
+
+
+def service_page_nodes(page: dict, body: str) -> list[dict]:
+    """A hire page: its WebPage with linked topics, and the same ProfessionalService as the home page
+    (a LocalBusiness type, same @id) with the page's service cards as the offer catalog."""
+    url = absolute(page["path"])
+    service = service_node(body)
+    offers = service.pop("makesOffer")
+    service.update({
+        "alternateName": page["service"],
+        "description": page["description"],
+        "mainEntityOfPage": {"@id": url + "#webpage"},
+        "email": "mailto:" + SITE["email"],
+        "logo": absolute("/assets/img/logo-dbk.webp"),
+        "areaServed": [{"@type": "Country", "name": SITE["countryName"]}] + SITE["areaServed"],
+        "hasOfferCatalog": {"@type": "OfferCatalog", "name": "SEO services", "url": url + "#semantic-seo-services",
+                            "itemListElement": offers},
+    })
+    webpage = {
+        "@type": "WebPage",
+        "@id": url + "#webpage",
+        "url": url,
+        "name": page["title"],
+        "description": page["description"],
+        "inLanguage": "en",
+        "isPartOf": {"@type": "WebSite", "@id": BASE + "/#website", "name": SITE["name"], "url": BASE + "/"},
+        "breadcrumb": {"@id": url + "#breadcrumb"},
+        "mainEntity": {"@id": service["@id"]},
+        "author": person_ref(),
+        "primaryImageOfPage": {"@type": "ImageObject", "url": absolute(HERO_PORTRAIT), "width": 800, "height": 800},
+        "datePublished": page["published"],
+        "dateModified": page["updated"],
+        "about": [wiki_thing(*t) for t in SERVICE_PAGE_ABOUT],
+        "mentions": [wiki_thing(*t) for t in SERVICE_PAGE_MENTIONS],
+    }
+    return [webpage, service]
 
 
 def schema_blocks(page: dict, body: str = "", graph: list[dict] | None = None) -> list[dict]:
@@ -1514,16 +1573,7 @@ def build() -> None:
         else:
             graph = [breadcrumb_node(page, page.get("trail", []) + [(page["crumb"], page["path"])])]
         if page.get("service"):
-            graph.append({
-                "@type": "Service",
-                "@id": absolute(page["path"]) + "#service",
-                "name": page["service"],
-                "serviceType": "Search engine optimization",
-                "url": absolute(page["path"]),
-                "description": page["description"],
-                "provider": person_ref(),
-                "areaServed": SITE["areaServed"],
-            })
+            graph += service_page_nodes(page, body)
         if page.get("videos"):
             graph = (graph or []) + video_nodes(page)
         current = page["trail"][0][1] if page.get("trail") else page["path"]
