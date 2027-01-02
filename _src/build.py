@@ -87,7 +87,7 @@ PAGES = [
     dict(path="/seo-expert-in-nepal/", body="seo-expert-in-nepal.html", crumb="SEO Expert in Nepal", updated="2027-01-02", kind="page",
          css=["/assets/css/seo-expert.css"], service="SEO Expert in Nepal", published="2026-12-31",
          title="SEO Expert in Nepal | Best SEO Expert in Nepal | Dil Bahadur B.K.",
-         description="Hire Dil Bahadur B.K., an SEO expert in Nepal for technical SEO, local SEO and AI search. See #1 ranking results and prices in NPR, then get a free SEO audit.",
+         description="Hire Dil Bahadur B.K., an SEO expert in Nepal for technical SEO, local SEO and AI search. See #1 rankings and NPR prices, then get a free SEO audit.",
          summary="Dil Bahadur B.K. is an SEO expert in Nepal who earns Google rankings and AI citations through semantic, technical and local SEO."),
     dict(path="/about/", body="about.html", crumb="About", updated="2027-01-01", kind="profile",
          title="About Dil Bahadur B.K. | From Link Building to Semantic SEO",
