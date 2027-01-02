@@ -152,3 +152,16 @@
   .proof-wide .result-text > .arrow-link { grid-column: 2; grid-row: 3; align-self: start; }
 }
 .seo-crumbs { margin-bottom: 14px; }
+
+/* FAQ answer with counted points */
+.faq-points { display: grid; gap: 0; margin: 0 0 18px; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.faq-points li { display: grid; grid-template-columns: minmax(0, 1fr) 84px minmax(0, 1.35fr); gap: 4px 18px; align-items: center; padding: 14px 18px; }
+.faq-points li + li { border-top: 1px solid var(--line); }
+.faq-points strong { color: var(--ink); font-weight: 600; line-height: 1.35; }
+.faq-count { justify-self: start; padding: 3px 10px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-size: 0.8125rem; font-weight: 700; white-space: nowrap; }
+.faq-fix { color: var(--ink-2); font-size: 0.9375rem; line-height: 1.5; }
+.faq-item .faq-note { color: var(--muted); font-size: 0.875rem; }
+@media (max-width: 860px) {
+  .faq-points li { grid-template-columns: minmax(0, 1fr) auto; align-items: start; padding: 14px; }
+  .faq-fix { grid-column: 1 / -1; }
+}

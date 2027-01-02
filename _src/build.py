@@ -750,9 +750,21 @@ def resume_tokens() -> dict:
     }
 
 
+def faq_points(q: dict) -> str:
+    """Optional list under an FAQ answer: each point has a name, a count and the fix; then a note on the method."""
+    if not q.get("points"):
+        return ""
+    rows = "".join(
+        f'<li><strong>{esc(p["name"])}</strong><span class="faq-count">{esc(p["count"])}</span>'
+        f'<span class="faq-fix">{esc(p["fix"])}</span></li>'
+        for p in q["points"]
+    )
+    return f'<ul class="faq-points">{rows}</ul><p class="faq-note">{esc(q["note"])}</p>'
+
+
 def faq_html(items: list[dict] = FAQ) -> str:
     return "\n".join(
-        f'<details class="faq-item"><summary><span>{esc(q["q"])}</span></summary><p>{esc(q["a"])}</p></details>'
+        f'<details class="faq-item"><summary><span>{esc(q["q"])}</span></summary><p>{esc(q["a"])}</p>{faq_points(q)}</details>'
         for q in items
     )
 
