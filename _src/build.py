@@ -84,10 +84,11 @@ PAGES = [
     dict(path="/", body="home.html", crumb="Home", updated="2026-12-17", kind="home",
          title="Semantic SEO Specialist in Nepal | Dil Bahadur B.K.",
          description="Dil Bahadur B.K., a semantic SEO specialist in Nepal, earns Google rankings, AI Overview mentions and LLM citations through entity maps and technical SEO."),
-    dict(path="/seo-expert-in-nepal/", body="seo-expert-in-nepal.html", crumb="SEO Expert in Nepal", updated="2027-01-01", kind="page",
+    dict(path="/seo-expert-in-nepal/", body="seo-expert-in-nepal.html", crumb="SEO Expert in Nepal", updated="2027-01-02", kind="page",
          css=["/assets/css/seo-expert.css"], service="SEO Expert in Nepal", published="2026-12-31",
-         title="SEO Expert in Nepal: Services and Cost | Dil Bahadur B.K.",
-         description="Dil Bahadur B.K. is an SEO expert in Nepal who earns Google rankings and AI citations. See client results, a 6-step hiring guide and SEO prices in NPR."),
+         title="SEO Expert in Nepal | Best SEO Expert in Nepal | Dil Bahadur B.K.",
+         description="Hire Dil Bahadur B.K., an SEO expert in Nepal for technical SEO, local SEO and AI search. See #1 ranking results and prices in NPR, then get a free SEO audit.",
+         summary="Dil Bahadur B.K. is an SEO expert in Nepal who earns Google rankings and AI citations through semantic, technical and local SEO."),
     dict(path="/about/", body="about.html", crumb="About", updated="2027-01-01", kind="profile",
          title="About Dil Bahadur B.K. | From Link Building to Semantic SEO",
          description="Dil Bahadur B.K. started in link building in December 2023 and moved into entity-based SEO, topical authority and AI search. Read the full story."),
@@ -345,7 +346,7 @@ def service_page_nodes(page: dict, body: str) -> list[dict]:
     offers = service.pop("makesOffer")
     service.update({
         "alternateName": page["service"],
-        "description": page["description"],
+        "description": page["summary"],
         "mainEntityOfPage": {"@id": url + "#webpage"},
         "email": "mailto:" + SITE["email"],
         "logo": absolute("/assets/img/logo-dbk.webp"),
