@@ -35,6 +35,7 @@ BLOG_IMG = "/assets/img/blog"
 SITE = json.loads((SRC / "site.json").read_text(encoding="utf-8"))
 FAQ = json.loads((SRC / "faq.json").read_text(encoding="utf-8"))
 SEO_EXPERT_FAQ = json.loads((SRC / "faq-seo-expert.json").read_text(encoding="utf-8"))
+SEO_EXPERT_SERVICES = json.loads((SRC / "services-seo-expert.json").read_text(encoding="utf-8"))
 GLOSSARY = json.loads((SRC / "glossary.json").read_text(encoding="utf-8"))
 RESUME = json.loads((SRC / "resume.json").read_text(encoding="utf-8"))
 RESUME_PDF = "/assets/dil-bahadur-bk-resume.pdf"  # made by _src/make_resume_pdf.py
@@ -288,13 +289,16 @@ def breadcrumb_node(page: dict, trail: list[tuple[str, str]]) -> dict:
 
 # The service cards on the home page are the list of offers, so the schema always matches them.
 SERVICE_CARD = re.compile(r'<li class="card"><a href="(/expertise/#[^"]+)"><span class="idx">\d+</span><h3>(.*?)</h3>')
+# The SEO expert page shows the same services as panels.
+SERVICE_PANEL = re.compile(r'data-service="(/expertise/#[^"]+)">.*?<h3>(.*?)</h3>', re.S)
 SERVICE_DESCRIPTION = ("Semantic SEO services that earn rankings in Google and a place in AI answers through "
                        "entity-based SEO, topical maps and technical, on-page, local and off-page SEO.")
 
 
 def service_node(home_body: str) -> dict:
     """Home page ProfessionalService: what is offered, by whom and where."""
-    offers = [(href, html.unescape(name)) for href, name in SERVICE_CARD.findall(home_body)]
+    offers = [(href, html.unescape(name)) for href, name in
+              SERVICE_CARD.findall(home_body) or SERVICE_PANEL.findall(home_body)]
     if not offers:
         raise ValueError("no service cards found on the home page for the ProfessionalService offers")
     return {
@@ -748,6 +752,36 @@ def resume_tokens() -> dict:
             for kind, name, org in credentials
         ),
     }
+
+
+def service_explorer_html() -> str:
+    """SEO expert page: services in three groups. seo-expert.js turns the groups and the services into tabs;
+    without JavaScript every group and every service shows in full."""
+    tabs, groups = [], []
+    for g, group in enumerate(SEO_EXPERT_SERVICES):
+        on = g == 0
+        tabs.append(f'<button class="svc-group-tab" type="button" role="tab" id="svc-gt-{g}" aria-controls="svc-g-{g}" '
+                    f'aria-selected="{str(on).lower()}"{"" if on else " tabindex=-1"}>{esc(group["group"])}</button>')
+        picks, panels = [], []
+        for k, s in enumerate(group["services"]):
+            sid, first = s["id"], k == 0
+            art = (SRC / "visuals" / f"{sid}.svg").read_text(encoding="utf-8").strip()
+            points = "".join(f"<li>{esc(t)}</li>" for t in s["points"])
+            picks.append(f'<button class="svc-pick" type="button" role="tab" id="svc-t-{sid}" aria-controls="svc-{sid}" '
+                         f'aria-selected="{str(first).lower()}"{"" if first else " tabindex=-1"}>{esc(s["name"])}</button>')
+            panels.append(
+                f'<div class="svc-panel" id="svc-{sid}" role="tabpanel" aria-labelledby="svc-t-{sid}" data-service="/expertise/#{sid}">'
+                f'<div class="svc-visual">{art}</div><div class="svc-copy"><h3>{esc(s["name"])}</h3><p>{esc(s["text"])}</p>'
+                f'<ul class="svc-points" role="list">{points}</ul>'
+                f'<p class="svc-receive"><span>You receive</span>{esc(s["receive"])}</p>'
+                f'<a class="arrow-link" href="/expertise/#{sid}">See {esc(s["name"])} in detail</a></div></div>')
+        groups.append(
+            f'<div class="svc-group" id="svc-g-{g}" role="tabpanel" aria-labelledby="svc-gt-{g}">'
+            f'<p class="svc-group-name nojs-only">{esc(group["group"])}</p>'
+            f'<div class="svc-picks js-only" role="tablist" aria-label="{esc(group["group"])}">{"".join(picks)}</div>'
+            + "\n".join(panels) + "</div>")
+    return ('<div class="svc" data-services><div class="svc-group-tabs js-only" role="tablist" aria-label="Service groups">'
+            + "".join(tabs) + "</div>\n" + "\n".join(groups) + "</div>")
 
 
 def faq_points(q: dict) -> str:
@@ -1547,6 +1581,8 @@ def build() -> None:
     tokens = {
         "faq": faq_html(),
         "seoExpertFaq": faq_html(SEO_EXPERT_FAQ),
+        "seoExpertServices": service_explorer_html(),
+        "seoExpertJs": asset("/assets/js/seo-expert.js"),
         "glossary": glossary_html(),
         "profiles": profiles_html(True),
         "profileTiles": profiles_html(False),

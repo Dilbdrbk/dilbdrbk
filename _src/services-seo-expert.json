@@ -1,0 +1,149 @@
+[
+ {
+  "group": "Topics and content",
+  "services": [
+   {
+    "id": "semantic-seo",
+    "name": "Semantic & Entity SEO",
+    "text": "Semantic and entity SEO organizes a site around its central entity and the questions buyers ask. I give every page one topic and one intent.",
+    "points": [
+     "Entity list with your services, locations and people",
+     "Facts stated the same way on every page and in schema",
+     "One topic and one search intent for each page"
+    ],
+    "receive": "Entity map"
+   },
+   {
+    "id": "topical-maps",
+    "name": "Topical Maps & Content Strategy",
+    "text": "A topical map plans every page a site needs. I design the map, the content architecture and a brief for each page.",
+    "points": [
+     "Pages to keep, merge or create, in priority order",
+     "A brief for each page with headings, facts and questions",
+     "Internal links planned between related pages"
+    ],
+    "receive": "Topical map and briefs"
+   },
+   {
+    "id": "keyword-research",
+    "name": "Keyword Research",
+    "text": "Keyword research finds the queries worth ranking for. I group them by intent and assign each group to a single page.",
+    "points": [
+     "Searches grouped by intent, such as learn, compare and buy",
+     "Current rankings checked before any new page is planned",
+     "One main query and its variations for every page"
+    ],
+    "receive": "Keyword-to-page list"
+   },
+   {
+    "id": "on-page-seo",
+    "name": "On-Page SEO",
+    "text": "On-page SEO shapes titles, headings, copy and internal links around one query. I match each page to the search it should answer.",
+    "points": [
+     "Titles and headings that name the topic clearly",
+     "Copy that opens with the answer, then adds proof",
+     "Internal links with descriptive anchor text"
+    ],
+    "receive": "Page-by-page edits"
+   }
+  ]
+ },
+ {
+  "group": "Technical, local and links",
+  "services": [
+   {
+    "id": "technical-seo",
+    "name": "Technical SEO",
+    "text": "Technical SEO makes a site easy to crawl, render and index. I fix blocked pages, orphan pages, schema and speed issues.",
+    "points": [
+     "Crawl and index checks, such as robots.txt, sitemaps and canonicals",
+     "Schema markup that matches the visible page",
+     "Speed fixes, such as smaller images and deferred scripts"
+    ],
+    "receive": "Fix list in priority order"
+   },
+   {
+    "id": "local-seo",
+    "name": "Local SEO",
+    "text": "Local SEO puts a service business in Google Maps and local results. I manage Google Business Profiles, citations and location pages.",
+    "points": [
+     "Google Business Profile details, categories and services",
+     "Citations with one matching name, address and phone number",
+     "Location pages only for areas you really serve"
+    ],
+    "receive": "Local SEO plan"
+   },
+   {
+    "id": "off-page-seo",
+    "name": "Off-Page SEO & Link Building",
+    "text": "Off-page SEO gathers trust signals, such as links and brand mentions. I match every link to a topic the site already covers.",
+    "points": [
+     "Link sources that fit your topic and audience",
+     "Brand mentions on relevant websites",
+     "Listings in trusted business directories"
+    ],
+    "receive": "Link and mention plan"
+   },
+   {
+    "id": "programmatic-seo",
+    "name": "Programmatic SEO",
+    "text": "Programmatic SEO publishes useful pages from one template and a dataset. I engineer each page to answer a distinct query.",
+    "points": [
+     "A page template with distinct data on every page",
+     "Checks for thin and duplicate pages before launch",
+     "Automation tools and WordPress plugins for large sites"
+    ],
+    "receive": "Template and page dataset"
+   }
+  ]
+ },
+ {
+  "group": "AI search and testing",
+  "services": [
+   {
+    "id": "geo-aeo",
+    "name": "GEO, AEO & AI Search",
+    "text": "GEO and AEO prepare content to be quoted in AI answers. I write quotable answers and keep entity facts consistent.",
+    "points": [
+     "Short answers placed under clear question headings",
+     "Matching facts across your site, schema and profiles",
+     "Checks in tools such as AI Overviews, ChatGPT and Perplexity"
+    ],
+    "receive": "AI visibility review"
+   },
+   {
+    "id": "reddit-seo",
+    "name": "Reddit SEO",
+    "text": "Reddit SEO places a brand in discussions that appear in Google and AI answers. I win mentions through genuine participation.",
+    "points": [
+     "Communities where your buyers already ask questions",
+     "Helpful replies that follow each community's rules",
+     "Brand mentions checked in Google and AI answers"
+    ],
+    "receive": "Participation plan"
+   },
+   {
+    "id": "patents-research",
+    "name": "SEO Patents & Research",
+    "text": "Patent research shows how search engines describe ranking. I turn patents and official statements into practical strategy.",
+    "points": [
+     "Patents and papers on ranking and semantic search",
+     "Google updates checked against official statements",
+     "Findings turned into clear tasks for your site"
+    ],
+    "receive": "Research notes with actions"
+   },
+   {
+    "id": "hypothesis-testing",
+    "name": "SEO Hypothesis Testing",
+    "text": "SEO testing separates myths from facts. I run A/B tests on test pages before a tactic reaches a client's live site.",
+    "points": [
+     "One change tested at a time, such as a title or an intro",
+     "Before and after data compared for the same pages",
+     "Only proven changes move to your live site"
+    ],
+    "receive": "Test result and next step"
+   }
+  ]
+ }
+]
